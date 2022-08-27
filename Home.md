@@ -2,7 +2,7 @@
 
 EchoSVG is a fork of Apache Batik, a Java based toolkit for applications which handle images in the Scalable Vector Graphics (SVG) format for various purposes, such as viewing, generation or manipulation.
 
-Thanks to its usage of the [CSS4J](https://css4j.github.io/) style parser, supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and RGBA color values (colors with alpha channel).
+Supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and RGBA color values (colors with alpha channel).
 
 <br/>
 
@@ -31,6 +31,12 @@ And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSST
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
+
+<br/>
+
+##  Licensing
+
+The software is available under an Apache 2.0 license but some of the files in the repository are under different licenses, please read the [LICENSE](https://github.com/css4j/echosvg/blob/master/LICENSE) and [NOTICE](https://github.com/css4j/echosvg/blob/master/NOTICE) files for details. The tests use files which may have their own additional licenses, under the `samples` directory. Please look for the appropriate license files there.
 
 <br/>
 
