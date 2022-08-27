@@ -36,4 +36,4 @@ And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSST
 
 ## Important Note
 
-This project is not available from Maven Central, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ). This project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
+This project is not available from Maven Central, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ). The project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
