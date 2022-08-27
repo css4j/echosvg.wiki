@@ -10,11 +10,11 @@ Found in the `io.sf.carte.echosvg.transcoder.util` package, it is an utility for
 To obtain the best results, your document should define style properties in a style sheet or the style attribute, instead of using style-like attributes like `font-size`. 
 
 For example it is preferable: 
-```java
+```html
 <text style="font-size: 20px;">  
 ```
 to: 
-```java
+```html
 <text font-size="20">  
 ```
 
@@ -75,12 +75,44 @@ helper.setDarkMode(true);
 
 <br/>
 
-## Using a selector
+## Rendering SVG inside HTML
 
-You can render `<svg>` elements that are located inside an HTML document. By default, the first `<svg>` element (in document order) will be used, but you can point to a specific one using a CSS selector. For example: 
+You can also render `<svg>` elements that are located inside an HTML document. By default, the first `<svg>` element (in document order) will be used, but you can point to a specific one using a CSS selector. For example:
+
 ```java
- helper.transcode(re, uri, dst, "#mySvg");
+helper.transcode(re, uri, dst, "#mySvg");
 ```
+
+And instead of the default XML parser (perfectly valid for XHTML) you can use an HTML one. You could use the [validator.nu HTML parser](https://github.com/validator/htmlparser) (one of the parsers used by the Firefox browser). For that, you have to add the dependency first:
+
+### Gradle
+
+```groovy
+implementation group: 'nu.validator', name: 'htmlparser', version: '1.4.16'
+```
+
+### Maven
+
+```xml
+<dependency>
+    <groupId>nu.validator</groupId>
+    <artifactId>htmlparser</artifactId>
+    <version>1.4.16</version>
+</dependency>
+```
+and then
+
+### Plugging the _validator.nu_ HTML parser
+
+```java
+HtmlParser parser = new HtmlParser(XmlViolationPolicy.ALTER_INFOSET);
+parser.setCommentPolicy(XmlViolationPolicy.ALLOW);
+parser.setXmlnsPolicy(XmlViolationPolicy.ALLOW);
+
+helper.setXMLReader(parser);
+helper.setHTMLEmbedding(true);
+```
+Note that calling `setHTMLEmbedding(boolean)` is not required if the document uri ends with `.html`.
 
 <br/>
 
