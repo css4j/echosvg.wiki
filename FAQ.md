@@ -1,5 +1,21 @@
 # FAQ
 
+## CSS
+
+### Can I set CSS properties from Java code?
+
+EchoSVG's DOM implements an old version of the CSS Object Model and allows programmatic manipulation of CSS2 style sheets. If your styles are limited to CSS2 you can use it, but beware that the old `CSSValue` API is deprecated and may be replaced.
+
+If you want to use modern CSS, you may want to process your document with [css4j](https://css4j.github.io/) first, then feed it to EchoSVG.
+
+<br/>
+
+### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
+
+For now, this project uses the old (and deprecated) `CSSValue` API, but work is ongoing to produce a Java binding for Typed OM. You are advised to avoid using the old object model Value API because it is planned to replace it.
+
+<br/>
+
 ## Distribution
 
 ### Is this project available from Maven Central?
@@ -8,16 +24,39 @@ No it is not, as its maintainer [does not accept Maven Central's Terms of Use](h
 
 <br/>
 
+## Licensing
+
+## Why didn't you keep Batik's `org.apache` package names?
+
+Only software coming from the Apache Software Foundation (ASF) source repositories can be used in `org.apache` packages. If you look at the point 6 of the ASF license 2.0:
+
+>   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+The term "Apache" is a registered trademark by the ASF (registration number 5906264) and can only be used for attribution. "Apache Batik" is a product name and similar considerations apply.
+
+<br/>
+
+## Can I submit code from EchoSVG to the Apache Batik project?
+
+No you cannot. Submitting code to any Apache Software Foundation (ASF) project implies assigning the copyright to the ASF. This project uses a [Developer Certificate of Origin](https://github.com/css4j/echosvg/blob/master/DeveloperCertificateOfOrigin.txt) copyright model, so contributors keep their copyright.
+
+You cannot assign to the ASF the copyright that you do not own.
+
+<br/>
+
 ## Modules
 
 ### Where is the `echosvg-codec` jar file?
 
-The `codec` and `transcoder` jar files were a bit entangled in Apache Batik, as they have a runtime circular dependency there. And that often confused people, see:
+The `codec` and `transcoder` jar files were a bit entangled in Apache Batik, as they have a runtime circular dependency there. And this often confused people, see:
 
 - https://stackoverflow.com/questions/45239099/apache-batik-no-writeadapter-is-available
 - https://bz.apache.org/bugzilla/show_bug.cgi?id=44682
 
-so in EchoSVG, both modules were merged. As a result, there is no `codec` module or Jar file. You only need `echosvg-transcoder`.
+so in EchoSVG both modules were merged. As a result, there is no `codec` module or Jar file. You only need `echosvg-transcoder`.
 
 <br/>
 
