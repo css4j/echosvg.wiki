@@ -30,6 +30,8 @@ And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSST
 
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
+- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.2.1/echosvg-0.2.1-javadoc.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
+
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
 
 <br/>
