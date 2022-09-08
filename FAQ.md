@@ -1,4 +1,18 @@
-# FAQ
+## API
+
+### Can I render an SVG image that is inlined inside an HTML document?
+
+With the regular (legacy) API, no (see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
+
+But with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) you can.
+
+<br/>
+
+### Why doesn't the `CSSTranscodingHelper` take a `TranscoderInput` argument?
+
+See [Multi-input wrappers like `InputSource` or `TranscoderInput` considered harmful](https://github.com/css4j/echosvg/discussions/64).
+
+<br/>
 
 ## CSS
 
@@ -41,7 +55,7 @@ The term "Apache" is a registered trademark by the ASF (registration number 5906
 
 ## Can I submit code from EchoSVG to the Apache Batik project?
 
-No you cannot. Submitting code to any Apache Software Foundation (ASF) project implies assigning the copyright to the ASF. This project uses a [Developer Certificate of Origin](https://github.com/css4j/echosvg/blob/master/DeveloperCertificateOfOrigin.txt) copyright model, so contributors keep their copyright.
+No you cannot. Submitting code to any Apache Software Foundation (ASF) project implies assigning the copyright to the ASF. Instead, EchoSVG uses a [Developer Certificate of Origin](https://github.com/css4j/echosvg/blob/master/DeveloperCertificateOfOrigin.txt) copyright model, so contributors keep their copyright.
 
 You cannot assign to the ASF the copyright that you do not own.
 
