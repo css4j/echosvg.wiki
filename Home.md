@@ -20,6 +20,12 @@ And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSST
 
 <br/>
 
+## Java Runtime
+
+EchoSVG is compatible with Java 8 and later, although `module-info` files are provided for modular JDKs.
+
+<br/>
+
 ## Documentation
 
 - [Migrating from Apache Batik](https://github.com/css4j/echosvg/blob/master/MIGRATING_FROM_BATIK.md)
