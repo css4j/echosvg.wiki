@@ -26,6 +26,12 @@ EchoSVG is compatible with Java 8 and later, although `module-info` files are pr
 
 <br/>
 
+## Why EchoSVG instead of Batik?
+
+If you wonder why EchoSVG was created and which are the reasons to use it instead of Batik, please check [Why EchoSVG](https://github.com/css4j/echosvg/wiki/Why-EchoSVG).
+
+<br/>
+
 ## Documentation
 
 - [Migrating from Apache Batik](https://github.com/css4j/echosvg/blob/master/MIGRATING_FROM_BATIK.md)
