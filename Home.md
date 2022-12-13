@@ -2,7 +2,7 @@
 
 EchoSVG is a fork of Apache Batik, a Java based toolkit for applications which handle images in the Scalable Vector Graphics (SVG) format for various purposes, such as viewing, generation or manipulation.
 
-Supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and RGBA color values (colors with alpha channel).
+Supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and RGBA color values (colors with alpha channel), as well as other improvements over Batik.
 
 <br/>
 
@@ -16,7 +16,7 @@ Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although
 
 The SVG 1.1 standard is based on CSS2, however EchoSVG natively supports RGB colours with an alpha channel, as well as level 4 selectors.
 
-And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), it can render many documents that use modern CSS.
+And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), it can render many documents that use modern CSS. For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v0.2.2/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
@@ -42,7 +42,7 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
-- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.2.1/echosvg-0.2.1-javadoc.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
+- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.2.2/echosvg-modular-javadocs-0.2.2.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
 
