@@ -2,9 +2,9 @@
 
 ### Can I render an SVG image that is inlined inside an HTML document?
 
-With the regular (legacy) API, no (see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
+If you use a transcoder that inherits from the `XMLAbstractTranscoder` class there is a limited support for it (the first SVG element is used as the new root). For the rest of the old API, no (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
 
-But with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) you can.
+With the new [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), you can specify a selector to choose one of the SVG elements in your document as the SVG root.
 
 <br/>
 
@@ -26,7 +26,7 @@ If you want to use modern CSS, you may want to process your document with [css4j
 
 ### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
 
-For now, this project uses the old (and deprecated) `CSSValue` API, but work is ongoing to produce a Java binding for Typed OM. You are advised to avoid using the old object model Value API because it is planned to replace it.
+For now, this project uses the old (and deprecated) `CSSValue` API, but work is ongoing to produce a Java binding for Typed OM [#67](https://github.com/css4j/echosvg/issues/67). You are advised to avoid using the old object model Value API because it is planned to replace it.
 
 <br/>
 
