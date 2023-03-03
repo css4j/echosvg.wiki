@@ -70,6 +70,14 @@ I replaced most of the proprietary fonts with free alternatives which are provid
 
 <br/>
 
+## No explicit encoding
+
+The `TranscoderInput` interface had no way to set a character encoding for input resolution, and as the transcoding tests were designed around a supplied URI (that almost always is a `file:`), they relied on the default JRE encoding being `Windows-1252`. Due to that reason a few tests failed on non-Windows platforms, as well as on Java 18 or later (when [the default encoding became UTF-8](https://openjdk.org/jeps/400)).
+
+With [#73](https://github.com/css4j/echosvg/issues/73), EchoSVG's `TranscoderInput` gained support for encoding, and the test suite was modified to explicitly use UTF-8 (with the sample files being converted).
+
+<br/>
+
 ## Conclusions
 
 EchoSVG has a largely improved, reliable test suite which is regularly run by Github CI. Batik now also runs a CI but many tests are being excluded from those runs (and those that aren't excluded are not 100% reproducible and may not run reliably in the future). In contrast, EchoSVG's CI runs more tests and only excludes the flaky `FontArabic` and `VerticalText`.
