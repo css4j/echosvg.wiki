@@ -24,12 +24,6 @@ EchoSVG is fully modularised.
 
 <br/>
 
-### Security
-
-The codebase needs a security hardening, as explained in [#41](https://github.com/css4j/echosvg/issues/41). Only very recently Batik started to fix the security model issues mentioned by #41, although their current fix is incomplete and will break some scripts.
-
-<br/>
-
 ### Broken test suite
 
 Batik's test suite has reproducibility and usability issues, see [From Batik test suite to EchoSVG tests](https://github.com/css4j/echosvg/wiki/From-Batik-test-suite-to-EchoSVG-tests).
