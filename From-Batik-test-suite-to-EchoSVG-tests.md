@@ -30,7 +30,7 @@ but then a bogus test failure would be triggered. This happened from time to tim
 
 I then rewrote the comparison so the attribute ordering did not matter, but sometimes the serialization was still varying by a couple of characters being taken from a line and added to the next.
 
-So as a final check, a full DOM comparison was executed to avoid false test failures. Unfortunately, the document/node comparison methods in Batik's DOM were buggy and had to be fixed (see [#18](https://github.com/css4j/echosvg/issues/18)).
+So as a final check, a full DOM-level comparison was executed to avoid false test failures. Unfortunately, the document/node comparison methods in Batik's DOM were buggy and had to be fixed (see [#18](https://github.com/css4j/echosvg/issues/18)). _(It is worth mentioning that almost two years after the fork, Batik decided to do that DOM-level comparison as well in [commit 6174d6c](https://github.com/apache/xmlgraphics-batik/commit/6174d6c5e733d2db79dfa28be885f86f81dfee9d), however they haven't noticed the aforementioned `isEqualNode` bug!)_
 
 <br/>
 
