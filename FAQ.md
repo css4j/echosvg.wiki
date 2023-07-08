@@ -8,12 +8,6 @@ With the new [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSST
 
 <br/>
 
-### Why doesn't the `CSSTranscodingHelper` take a `TranscoderInput` argument?
-
-See [Multi-input wrappers like `InputSource` or `TranscoderInput` considered harmful](https://github.com/css4j/echosvg/discussions/64).
-
-<br/>
-
 ## CSS
 
 ### Can I set CSS properties from Java code?
@@ -96,3 +90,11 @@ extraJavaModuleInfo {
 or the [`moditect-gradle-plugin`](https://github.com/moditect/moditect-gradle-plugin).
 
 With [Maven](https://maven.apache.org/), you could use the [Moditect Maven plugin](https://github.com/moditect/moditect).
+
+<br/>
+
+## Examples
+
+### Any example of a project that uses EchoSVG?
+
+Yes there are a few open source projects that use EchoSVG, and [Carte](https://github.com/css4j/carte) is a relatively simple one that you could look at (see [SVGtoRaster.java](https://github.com/css4j/carte/blob/master/carte/src/io/sf/carte/image/SVGtoRaster.java)).
