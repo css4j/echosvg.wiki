@@ -2,9 +2,23 @@
 
 ### Can I render an SVG image that is inlined inside an HTML document?
 
-If you use a transcoder that inherits from the `XMLAbstractTranscoder` class there is a limited support for it (the first SVG element is used as the new root). For the rest of the old API, no (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
+If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, there is a limited support for it (the first SVG element is used as the new root). But do not forget to set these hints:
 
-With the new [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), you can specify a selector to choose one of the SVG elements in your document as the SVG root.
+```java
+transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPACE_URI,
+    "http://www.w3.org/1999/xhtml");
+transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html");
+```
+
+In the rest of the old API, you can't (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
+
+However, with the new [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) you can specify a selector pointing to any of the SVG elements in your document, so it is used as the SVG root.
+
+<br/>
+
+### Exception: `Root element namespace does not match that requested`
+
+See above, you have to appropriately set the `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` and `KEY_DOCUMENT_ELEMENT` hints.
 
 <br/>
 
@@ -20,7 +34,7 @@ If you want to use modern CSS, you may want to process your document with [css4j
 
 ### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
 
-For now, this project uses the old (and deprecated) `CSSValue` API, but work is ongoing to produce a Java binding for Typed OM [#67](https://github.com/css4j/echosvg/issues/67). You are advised to avoid using the old object model Value API because it is planned to replace it.
+For now, this project uses the old (and deprecated) `CSSValue` API. If you are interested in the switch to Typed OM, please comment on issue [#67](https://github.com/css4j/echosvg/issues/67).
 
 <br/>
 
@@ -34,7 +48,7 @@ No it is not, as its maintainer [does not accept Maven Central's Terms of Use](h
 
 ## Licensing
 
-## Why didn't you keep Batik's `org.apache` package names?
+### Why didn't you keep Batik's `org.apache` package names?
 
 Only software coming from the Apache Software Foundation (ASF) source repositories can be used in `org.apache` packages. If you look at the point 6 of the ASF license 2.0:
 
@@ -47,7 +61,7 @@ The term "Apache" is a registered trademark by the ASF (registration number 5906
 
 <br/>
 
-## Can I submit code from EchoSVG to the Apache Batik project?
+### Can I submit code from EchoSVG to the Apache Batik project?
 
 No you cannot. Submitting code to any Apache Software Foundation (ASF) project implies assigning the copyright to the ASF. Instead, EchoSVG uses a [Developer Certificate of Origin](https://github.com/css4j/echosvg/blob/master/DeveloperCertificateOfOrigin.txt) copyright model, so contributors keep their copyright.
 
