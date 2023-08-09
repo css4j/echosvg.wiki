@@ -22,6 +22,14 @@ See above, you have to appropriately set the `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI
 
 <br/>
 
+## Android
+
+### Does it run on Android?
+
+EchoSVG uses the `java.awt` package which is not available on Android. Although a library like [android-awt](https://github.com/andob/android-awt) may be used, this project is unaware of anyone succeeding. Also, a parser-related issue has been reported.
+
+<br/>
+
 ## CSS
 
 ### Can I set CSS properties from Java code?
