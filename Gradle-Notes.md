@@ -1,5 +1,3 @@
-# Gradle Notes
-
 If your Gradle project depends on EchoSVG, you can use this project's own Maven repository in a `repositories` section of your build file:
 
 ```groovy
