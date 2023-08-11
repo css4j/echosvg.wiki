@@ -36,9 +36,9 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Migrating from Apache Batik](https://github.com/css4j/echosvg/blob/master/MIGRATING_FROM_BATIK.md)
 
-- [Using EchoSVG in a Gradle project](https://github.com/css4j/echosvg/wiki/GradleNotes)
+- [Using EchoSVG in a Gradle project](https://github.com/css4j/echosvg/wiki/Gradle-Notes)
 
-- [Using EchoSVG in a Maven project](https://github.com/css4j/echosvg/wiki/MavenNotes)
+- [Using EchoSVG in a Maven project](https://github.com/css4j/echosvg/wiki/Maven-Notes)
 
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
