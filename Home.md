@@ -40,6 +40,8 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Using EchoSVG in a Maven project](https://github.com/css4j/echosvg/wiki/Maven-Notes)
 
+- [Transcoding basics](https://github.com/css4j/echosvg/wiki/Transcoding)
+
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
 - API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.2.2/echosvg-modular-javadocs-0.2.2.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
