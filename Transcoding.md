@@ -108,17 +108,92 @@ transcoder.addTranscodingHint(JPEGTranscoder.KEY_QUALITY, 0.86f);
 ```
 <br/>
 
-## Example
+## Examples
 
 ### Transcode an SVG file into PNG
 
 ```java
+// Instantiate and configure the transcoder
 PNGTranscoder transcoder = new PNGTranscoder();
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Open Sans");
 
+// It is recommended to set the URI
+String uri = originFile.toURI().toString();
+TranscoderInput input = new TranscoderInput(uri);
+
+// Read the file and transcode
 try (FileReader reader = new FileReader(originFile, StandardCharsets.UTF_8);
         FileOutputStream ostream = new FileOutputStream(destinationFile)) {
-    TranscoderInput input = new TranscoderInput(reader);
+    input.setReader(reader);
+    TranscoderOutput output = new TranscoderOutput(ostream);
+    transcoder.transcode(input, output);
+}
+```
+
+### Transcode from the JDK DOM
+
+Sometimes we want to transcode a document that we got from a different DOM implementation. In this example we first load the document into the JDK's DOM, then transcode it.
+
+```java
+// Instantiate and configure the transcoder
+PNGTranscoder transcoder = new PNGTranscoder();
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Open Sans");
+
+// The DocumentBuilder
+DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+dbFactory.setNamespaceAware(true);
+DocumentBuilder builder = dbFactory.newDocumentBuilder();
+Document document;
+
+// Parse into DOM
+try (FileReader reader = new FileReader(originFile, StandardCharsets.UTF_8)) {
+    document = builder.parse(reader);
+}
+
+// It is recommended to set the URI
+document.setDocumentURI(originFile.toURI().toString());
+
+// The document is the input
+TranscoderInput input = new TranscoderInput(document);
+
+try (FileOutputStream ostream = new FileOutputStream(destinationFile)) {
+    TranscoderOutput output = new TranscoderOutput(ostream);
+    transcoder.transcode(input, output);
+}
+```
+
+### Transcode SVG located inside an HTML file
+
+Now we have an HTML document which contains a single SVG file that we want to transcode (set `KEY_SVG_SELECTOR` if the document contains multiple embedded SVG images). To parse the HTML we employ the [validator.nu parser](https://github.com/validator/htmlparser), which is one of the parsers used by Mozilla Firefox.
+
+First we make sure to put the parser in the class/module path. In Gradle:
+```groovy
+implementation group: 'nu.validator', name: 'htmlparser', version: '1.4.16'
+```
+Then the Java code would be like the following
+```java
+// Instantiate and configure the transcoder
+PNGTranscoder transcoder = new PNGTranscoder();
+transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPACE_URI,
+     "http://www.w3.org/1999/xhtml");
+transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html");
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Open Sans");
+
+// It is recommended to set the URI
+String uri = originFile.toURI().toString();
+TranscoderInput input = new TranscoderInput(uri);
+
+// Instantiate and configure the parser
+HtmlParser parser = new HtmlParser(XmlViolationPolicy.ALTER_INFOSET);
+parser.setCommentPolicy(XmlViolationPolicy.ALLOW);
+parser.setXmlnsPolicy(XmlViolationPolicy.ALLOW);
+
+input.setXMLReader(parser);
+
+// Read the file and transcode
+try (FileReader reader = new FileReader(originFile, StandardCharsets.UTF_8);
+        FileOutputStream ostream = new FileOutputStream(destinationFile)) {
+    input.setReader(reader);
     TranscoderOutput output = new TranscoderOutput(ostream);
     transcoder.transcode(input, output);
 }
