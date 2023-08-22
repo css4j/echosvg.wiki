@@ -44,9 +44,11 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
-- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.3.3/echosvg-modular-javadocs-0.3.3.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
+- [Security and Privacy considerations](https://github.com/css4j/echosvg/blob/master/SECURITY.md)
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
+
+- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.3.3/echosvg-modular-javadocs-0.3.3.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
 
 <br/>
 
