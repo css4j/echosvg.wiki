@@ -69,7 +69,7 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_MEDIA, "print");
 
 ### `KEY_EXECUTE_ONLOAD`
 
-Execute the script's `onload` event (only Javascript is supported via [Rhino](https://github.com/mozilla/rhino), and should not be used on untrusted scripts).
+Execute the script's `onload` event (Javascript is supported via [Rhino](https://github.com/mozilla/rhino) but should not be used on untrusted scripts, please read [SECURITY.md](https://github.com/css4j/echosvg/blob/master/SECURITY.md)).
 
 ```java
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_EXECUTE_ONLOAD, Boolean.TRUE);
@@ -85,10 +85,18 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_SVG_SELECTOR, ".svgclass
 
 ### `KEY_DEFAULT_FONT_FAMILY`
 
-As the name implies, allow setting the default font family.
+As the name implies, allows setting the default font family.
 
 ```java
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Helvetica");
+```
+
+### `KEY_USER_STYLESHEET_URI`
+
+A URI to a [user stylesheet](https://www.w3.org/TR/css-cascade-4/#cascade-origin-user) that can be employed to customize the styles.
+
+```java
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_USER_STYLESHEET_URI, "file:///path/to/user.css");
 ```
 
 ### `KEY_BACKGROUND_COLOR`
