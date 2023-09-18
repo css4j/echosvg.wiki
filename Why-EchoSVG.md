@@ -26,12 +26,18 @@ EchoSVG is fully modularised.
 
 ### Broken test suite
 
-Batik's test suite has reproducibility and usability issues, see [From Batik test suite to EchoSVG tests](https://github.com/css4j/echosvg/wiki/From-Batik-test-suite-to-EchoSVG-tests).
+Batik's test suite has reproducibility and usability issues, you are encouraged to read [From Batik test suite to EchoSVG tests](https://github.com/css4j/echosvg/wiki/From-Batik-test-suite-to-EchoSVG-tests) to see how this project has improved both the testing and the library itself.
 
 <br/>
 
 ## The fork
 
 Once it became clear that Batik was in a semi-zombie state and it could take forever to fix the issues, the EchoSVG fork was made. It was created to serve the needs of a specific project, but has proven useful to other people too.
+
+EchoSVG has improved Batik on many areas and, as an example of the improved reliability and specification compliance, this is a comparison of how an SVG file (filled with missing references) was rendered with EchoSVG, Firefox and Inkscape (Batik is not shown because it stops normal processing after the first error):
+
+![missingRef-3](https://github.com/css4j/echosvg/assets/38894633/a80886d4-f05a-4a2f-94e6-dbd6c965e00f)
+
+As you see, only this library renders the document as mandated by the SVG specification. Firefox misses the text, nor does it render the left middle square gradient fully correctly. Inkscape does a bit better with the gradient at the left square but also misses the text, as well as the colors of the top figures and the pattern in the right square.
 
 If you still have questions about the fork or why to use EchoSVG instead of Batik, please check for an existing [discussion](https://github.com/css4j/echosvg/discussions) about it, or open a new one.
