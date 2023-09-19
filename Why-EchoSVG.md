@@ -34,7 +34,7 @@ Batik's test suite has reproducibility and usability issues, you are encouraged 
 
 Once it became clear that Batik was in a semi-zombie state and it could take forever to fix the issues, the EchoSVG fork was made. It was created to serve the needs of a specific project, but has proven useful to other people too.
 
-EchoSVG has improved Batik on many areas and, as an example of the improved reliability and specification compliance, this is a comparison of how an SVG file (filled with missing references) was rendered with EchoSVG, Firefox 117 and Inkscape 1.3 (Batik is not shown because it stops normal processing after the first error):
+EchoSVG has improved Batik on many areas and, as an example of the improved reliability and specification compliance, this is a comparison of how an [SVG file](https://github.com/css4j/echosvg/blob/03fb72b6eb4ae1bcdb590e973305987d463415c3/samples/tests/spec/linking/missingRef.svg) (filled with missing references) was rendered with EchoSVG, Firefox 117 and Inkscape 1.3 (Batik is not shown because it stops normal processing after the first error):
 
 ![missingRef-3](https://github.com/css4j/echosvg/assets/38894633/a80886d4-f05a-4a2f-94e6-dbd6c965e00f)
 
