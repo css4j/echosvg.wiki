@@ -38,7 +38,7 @@ Modern CSS is allowed, with most of the following specifications being supported
 
 - Media Queries Level 4 (`@media screen and (400px <= width <= 700px)`).
 
-- Conditional Rules Level 3 (`@supports (color: lch(45% 30 60))`). 
+- Conditional Rules Level 4 (`@supports (color: lch(45% 30 60))`). 
 
 As an example of what the helper can do, please see this [test document](https://github.com/css4j/echosvg/blob/v0.2.1/samples/tests/spec2/styling/css3.html). All of the CSS shown there is supported.
 
