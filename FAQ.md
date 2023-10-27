@@ -58,6 +58,20 @@ For now, this project uses the old (and deprecated) `CSSValue` API. If you are i
 
 <br/>
 
+## SVG Basics
+
+### How do I scale part of an image?
+
+The following tutorials may help:
+
+- ["SVG Viewport and viewBox (For Complete Beginners)" by K. Bracey](https://webdesign.tutsplus.com/svg-viewport-and-viewbox-for-beginners--cms-30844t)
+- ["SVG Viewport and View Box" by J. Jenkov](https://jenkov.com/tutorials/svg/svg-viewport-view-box.html)
+- ["Understand the SVG Viewbox" by P. Ryan](https://www.digitalocean.com/community/tutorials/svg-svg-viewbox) (Oriented to browsers and Javascript)
+
+As well as the MDN reference for the `viewBox`: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/viewBox
+
+<br/>
+
 ## Distribution
 
 ### Is this project available from Maven Central?
