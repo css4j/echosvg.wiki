@@ -112,7 +112,7 @@ With [Gradle](https://gradle.org/) you can use either the [`extra-java-module-in
 
 ```groovy
 plugins {
-  id 'org.gradlex.extra-java-module-info' version '1.0'
+  id 'org.gradlex.extra-java-module-info' version '1.4.2'
 }
 
 extraJavaModuleInfo {
