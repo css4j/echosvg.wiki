@@ -22,6 +22,18 @@ See above, you have to appropriately set the `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI
 
 <br/>
 
+### Exception: `NoClassDefFoundError: io/sf/carte/doc/style/css/nsac/Parser`
+
+This arises when your build process does not use the provided dependency metadata, and you do not have [css4j](https://github.com/css4j/css4j/releases) in your classpath or modulepath.
+
+<br/>
+
+### Exception: `NoClassDefFoundError: io/sf/carte/doc/xml/dtd/DefaultEntityResolver`
+
+This happens when your build process does not use the provided dependency metadata, and you do not have [xml-dtd](https://github.com/css4j/xml-dtd/releases) in your classpath or modulepath.
+
+<br/>
+
 ## Android
 
 ### Does it run on Android?
@@ -120,3 +132,5 @@ With [Maven](https://maven.apache.org/), you could use the [Moditect Maven plugi
 ### Any example of a project that uses EchoSVG?
 
 Yes there are a few open source projects that use EchoSVG, and [Carte](https://github.com/css4j/carte) is a relatively simple one that you could look at (see [SVGtoRaster.java](https://github.com/css4j/carte/blob/master/carte/src/io/sf/carte/image/SVGtoRaster.java)).
+
+For a much simpler example, see [EchoSVGTest.java](https://github.com/css4j/css4j.github.io/blob/master/src/examples/java/io/sf/carte/example/EchoSVGTest.java).
