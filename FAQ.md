@@ -2,7 +2,7 @@
 
 ### Can I render an SVG image that is inlined inside an HTML document?
 
-If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, there is a limited support for it (the first SVG element is used as the new root). But do not forget to set these hints:
+If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, you can. First of all, set the following hints:
 
 ```java
 transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPACE_URI,
@@ -10,9 +10,11 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPA
 transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html");
 ```
 
-In the rest of the old API, you can't (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new DOM document.
+The first SVG element found is used as the new root, although you can pick a specific `svg` element if you use the [`KEY_SVG_SELECTOR` transcoding hint](https://github.com/css4j/echosvg/wiki/Transcoding#key_svg_selector).
 
-However, with the new [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) you can specify a selector pointing to any of the SVG elements in your document, so it is used as the SVG root.
+You could also use the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) which works similarly, although in that case you do not need to set `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` nor `KEY_DOCUMENT_ELEMENT`.
+
+In the rest of the old API, you can't (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new SVG DOM document.
 
 <br/>
 
