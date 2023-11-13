@@ -30,7 +30,7 @@ Modern CSS is allowed, with most of the following specifications being supported
 
 - Values and Units Level 5 (advanced `attr()`).
 
-- Color Level 4 (`color(display-p3 -0.61 1.09 -0.22)`).
+- Color Level 4 (`color(display-p3 -0.61 1.09 -0.22)`) and `color-mix` from Level 5.
 
 - Custom properties Level 1 (`var()`).
 
@@ -40,7 +40,7 @@ Modern CSS is allowed, with most of the following specifications being supported
 
 - Conditional Rules Level 4 (`@supports (color: lch(45% 30 60))`). 
 
-As an example of what the helper can do, please see this [test document](https://github.com/css4j/echosvg/blob/v0.2.1/samples/tests/spec2/styling/css3.html). All of the CSS shown there is supported.
+As an example of what the helper can do, please see this [test document](https://github.com/css4j/echosvg/blob/v1.0/samples/tests/spec2/styling/css3.html). All of the CSS shown there is supported.
 
 <br/>
 
@@ -120,4 +120,4 @@ Note that calling `setHTMLEmbedding(boolean)` is not required if the document ur
 
 ## Foreign elements
 
-The processing of foreign elements located inside a `<foreignObject>` is performed via SVG 1.2 features. Therefore, if a document contains foreign elements, the `<svg>` element should either not have a `version` attribute, or that attribute's value must be 1.2 or 2.
+The processing of foreign elements located inside a `<foreignObject>` is performed via SVG 1.2 features. Therefore, if a document contains foreign elements, the `<svg>` element should either not have a `version` attribute, or that attribute's value must be `1.2` or `2`.
