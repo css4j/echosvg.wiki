@@ -8,7 +8,7 @@ Supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and [level 
 
 ## SVG support
 
-Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification.
+Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification and a few bits of [SVG2](https://www.w3.org/TR/SVG2/) (like the namespaceless `href` attribute).
 
 <br/>
 
@@ -16,7 +16,7 @@ Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although
 
 The SVG 1.1 standard is based on CSS2, however EchoSVG supports level 4 colors (albeit with gamut mapping to the sRGB color space), as well as level 4 selectors.
 
-And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), it can render many documents that use modern CSS. For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v0.3.3/samples/tests/spec2/styling/css3.html).
+And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), it can render many documents that use modern CSS. For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v1.0.1/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
@@ -50,7 +50,7 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
 
-- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v0.3.3/echosvg-modular-javadocs-0.3.3.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
+- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v1.0.1/echosvg-modular-javadocs-1.0.1.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
 
 <br/>
 
