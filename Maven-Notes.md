@@ -2,7 +2,7 @@
 
 ## Using EchoSVG from a Maven project
 
-This project is not posted to Maven Central, and Apache Maven is closely tied to that repository. Therefore you need to use a different Maven repository, for example you could configure css4j's repository in your `pom.xml`:
+This project is [not posted to Maven Central](https://github.com/css4j/echosvg/issues/95), and Apache Maven is closely tied to that repository. Therefore you need to use a different Maven repository, for example you could configure css4j's repository in your `pom.xml`:
 
 ```xml
 <repositories>
