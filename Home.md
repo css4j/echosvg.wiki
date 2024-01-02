@@ -62,4 +62,4 @@ The software is available under an Apache 2.0 license but some of the files in t
 
 ## Important Note
 
-This project is not available from Maven Central, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ). The project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
+This project is not available from Maven Central, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ), see also [issue #95](https://github.com/css4j/echosvg/issues/95). The project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
