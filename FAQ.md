@@ -78,7 +78,7 @@ As well as the MDN reference for the `viewBox`: https://developer.mozilla.org/en
 
 ### Is this project available from Maven Central?
 
-No it is not, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ). The distribution is through the [css4j Maven repository](https://css4j.github.io/maven/) instead.
+No it is not, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ) (see [issue #95](https://github.com/css4j/echosvg/issues/95)). The distribution is through the [css4j Maven repository](https://css4j.github.io/maven/) instead.
 
 <br/>
 
