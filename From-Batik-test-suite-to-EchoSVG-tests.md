@@ -78,6 +78,12 @@ With [#73](https://github.com/css4j/echosvg/issues/73), EchoSVG's `TranscoderInp
 
 <br/>
 
+## `PerformanceTest`
+
+Batik's `PerformanceTest` is an obsolete class intended for performance measurements. Instead of trying to reinvent the wheel by attempting to fix it, this project migrated to [JMH](https://github.com/openjdk/jmh), a mature benchmarking framework.
+
+<br/>
+
 ## Conclusions
 
 EchoSVG has a largely improved, reliable test suite which is regularly run by Github CI. Batik now also runs a CI but many tests are being excluded from those runs (and those that aren't excluded are not 100% reproducible and may not run reliably in the future). In contrast, EchoSVG's CI runs more tests and only excludes the flaky `FontArabic` and `VerticalText`.
