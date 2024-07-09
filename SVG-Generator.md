@@ -1,5 +1,7 @@
 The `echosvg-svggen` module can generate SVG images using an SVG-specific [`Graphics2D`](https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Graphics2D.html) implementation. Assuming that you are familiar with `Graphics2D`, the following example shows the basic usage of `svggen`.
 
+## Basic example
+
 First, let's have an example class that writes to a `Graphics2D`. Please change the used fonts if you prefer others, or your system does not have them installed.
 
 ```java
@@ -16,7 +18,6 @@ import java.util.Map;
  */
 public class FontDecorationPainter {
 
-    @Override
     public void paint(Graphics2D g) {
         // Set anti-aliasing
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -156,4 +157,10 @@ public class SVGGraphics2DExample {
 
 }
 ```
-and executing the `generateSVG("filename.svg")` method, the SVG would be written to the `filename.svg` file.
+and executing the `generateSVG("filename.svg")` method, the SVG would be written to the `filename.svg` file. Note that so far we haven't used EchoSVG's DOM, as the document was produced with the JDK's built-in DOM.
+
+<br/>
+
+## Apache Batik documentation
+
+The Batik website has detailed [documentation about using `svggen`](https://xmlgraphics.apache.org/batik/using/svg-generator.html) which you may want to read.
