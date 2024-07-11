@@ -180,7 +180,7 @@ try (InputStream is = getClass().getResourceAsStream(
     ICC_Profile profile = ICC_Profile.getInstance(is);
     ICC_ColorSpace cs = new ICC_ColorSpace(profile);
     float[] comps = { .36f, .35f, .33f };
-    pColor = new Color(cs, comps , 1f);
+    pColor = new Color(cs, comps, 1f);
 } catch (IOException e) {
     pColor = new Color(0x5c5954);
 }
