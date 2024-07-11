@@ -1,5 +1,21 @@
 The `echosvg-svggen` module can generate SVG images using an SVG-specific [`Graphics2D`](https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Graphics2D.html) implementation. Assuming that you are familiar with `Graphics2D`, the following example shows the basic usage of `svggen`.
 
+## Setup
+
+If your build process is based on Gradle, declare a dependency on `echosvg-svggen`:
+```groovy
+dependencies {
+    implementation "io.sf.carte:echosvg-svggen:${echosvgVersion}"
+}
+```
+Or if you manage your classpath manually, clone this repository and create a fat jar with
+```shell
+./gradlew echosvg-svggen-jar-with-deps
+```
+The archive shall be available at `echosvg-svggen/build/libs/echosvg-svggen-<version>-with-deps.jar`.
+
+<br/>
+
 ## Basic example
 
 First, let's have an example class that writes to a `Graphics2D`. Please change the used fonts if you prefer others, or your system does not have them installed.
@@ -149,8 +165,6 @@ public class SVGGraphics2DExample {
         defaults.setFont(new Font("Arial", Font.PLAIN, 12));
         // Set the defaults
         ctx.setGraphicContextDefaults(defaults);
-        // We want *some* precision
-        ctx.setPrecision(9);
 
         return new SVGGraphics2D(ctx, false);
     }
