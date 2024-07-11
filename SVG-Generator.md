@@ -161,6 +161,36 @@ and executing the `generateSVG("filename.svg")` method, the SVG would be written
 
 <br/>
 
+## Color profiles
+
+Since version 1.1 you can generate graphics in color spaces other than sRGB, for example:
+
+```java
+import java.awt.color.ICC_ColorSpace;
+import java.awt.color.ICC_Profile;
+import java.io.InputStream;
+
+[...]
+
+Color pColor;
+
+// Load a color profile from classpath
+try (InputStream is = getClass().getResourceAsStream(
+        "/my/color/profiles/Display P3.icc")) {
+    ICC_Profile profile = ICC_Profile.getInstance(is);
+    ICC_ColorSpace cs = new ICC_ColorSpace(profile);
+    float[] comps = { .36f, .35f, .33f };
+    pColor = new Color(cs, comps , 1f);
+} catch (IOException e) {
+    pColor = new Color(0x5c5954);
+}
+
+// Now draw with the new color
+g.setPaint(pColor);
+```
+
+<br/>
+
 ## Apache Batik documentation
 
 The Batik website has detailed [documentation about using `svggen`](https://xmlgraphics.apache.org/batik/using/svg-generator.html) which you may want to read.
