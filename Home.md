@@ -46,6 +46,8 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
+- [Generating SVG with the `Graphics2D` API](https://github.com/css4j/echosvg/wiki/SVG-Generator)
+
 - [Security and Privacy considerations](https://github.com/css4j/echosvg/blob/master/SECURITY.md)
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
