@@ -40,4 +40,28 @@ EchoSVG has improved Batik on many areas and, as an example of the improved reli
 
 As you see, only this library renders the document as mandated by the SVG specification. Firefox misses the text, nor does it render the left middle square gradient fully correctly. Inkscape does a bit better with the gradient at the left square but also misses the text, as well as the colors of the top figures and the pattern in the right square.
 
+<br/>
+
+### New features
+
+Apart from the bug fixes, the performance improvements and the aforementioned modular support, here is a summary of the new features in EchoSVG:
+
+- CSS Selectors level 4.
+
+- CSS Colors level 4 (and `color-mix()` from level 5).
+
+- Other modern CSS (like custom properties or `@supports` rules) supported via [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper).
+
+- Several steps towards SVG2, like the namespaceless `href` attribute.
+
+- PNG codecs support ICC color profiles (applied automatically when the profile isn't built-in, no need to configure anything).
+
+- Support for color profiles (even in rasterized embedded images) and new text attributes in the [SVG Generator](https://github.com/css4j/echosvg/wiki/SVG-Generator).
+
+- Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
+
+- You can specify an encoding in `TranscoderInput`.
+
+- DOM has `matches()`, `querySelector()` and `querySelectorAll()` from the [modern DOM standard](https://dom.spec.whatwg.org/#dom-parentnode-queryselector).
+
 If you still have questions about the fork or why to use EchoSVG instead of Batik, please check for an existing [discussion](https://github.com/css4j/echosvg/discussions) about it, or open a new one.
