@@ -54,11 +54,15 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - Several steps towards SVG2, like the namespaceless `href` attribute.
 
-- PNG codecs support ICC color profiles (applied automatically when the profile isn't built-in, no need to configure anything).
+- PNG codecs support ICC color profiles (applied automatically when the profile isn't built-in).
 
 - Support for color profiles (even in rasterized embedded images) and new text attributes in the [SVG Generator](https://github.com/css4j/echosvg/wiki/SVG-Generator).
 
 - Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
+
+- Configurable compression level for PNG images in `PNGTranscoder` and the SVG Generator.
+
+- New rendering hints allow embedding textual information (like copyright, author, description, etc) in rendered PNG images.
 
 - You can specify an encoding in `TranscoderInput`.
 
