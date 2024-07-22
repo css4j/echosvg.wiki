@@ -30,7 +30,7 @@ but then a bogus test failure would be triggered. This happened from time to tim
 
 I then rewrote the comparison so the attribute ordering did not matter, but sometimes the serialization was still varying by a couple of characters being taken from a line and added to the next.
 
-So as a final check, a full DOM-level comparison was executed to avoid false test failures. Unfortunately, the document/node comparison methods in Batik's DOM were buggy and had to be fixed (see [#18](https://github.com/css4j/echosvg/issues/18)). _(It is worth mentioning that almost two years after the fork, Batik decided to do that DOM-level comparison as well in [commit 6174d6c](https://github.com/apache/xmlgraphics-batik/commit/6174d6c5e733d2db79dfa28be885f86f81dfee9d), however they haven't noticed the aforementioned `isEqualNode` bug!)_
+So as a final check, a full DOM-level comparison was executed to avoid false test failures. Unfortunately, the document/node comparison methods in Batik's DOM were buggy and had to be fixed (see [#18](https://github.com/css4j/echosvg/issues/18)). _(Incidentally, almost two years after the fork Batik decided to do that DOM-level comparison as well in [commit 6174d6c](https://github.com/apache/xmlgraphics-batik/commit/6174d6c5e733d2db79dfa28be885f86f81dfee9d), however they haven't noticed the aforementioned `isEqualNode` bug!)_
 
 <br/>
 
@@ -44,11 +44,7 @@ See one of the images from the fix to issue #16 (Batik vs EchoSVG):
 
 ## Image comparisons
 
-All of the rendering tests rely on comparing the produced image with a reference. In Batik the comparison is made at the file stream level, with the possibility that two images that are equal pixel-by-pixel are reported as different because of some difference in how the image file was produced.
-
-Batik works around this by supporting variant images: if a comparison fails, then it looks for multiple variants under an `accepted-variation` directory. For example, a variant image produced with certain Java version made by certain JDK manufacturer on certain operating system may produce the correct match. But obviously, this approach is unreliable and unmaintainable; another big factor adding to the non-reproducibility of the test suite.
-
-Instead, EchoSVG deploys a renewed image comparison infrastructure which is described in the [`IMAGE_COMPARISONS.md`](https://github.com/css4j/echosvg/blob/master/IMAGE_COMPARISONS.md) document. In short, the comparisons are now at the pixel level and the platform variants are now only used when there are reasons to expect important differences (like different system-default fonts or colors). A new type of variant called "range variant" was introduced, which is very rarely used and fits more closely to the reference image.
+All of the rendering tests rely on comparing the produced image with a reference. In EchoSVG the comparisons are more accurate and reproducible than in Batik (see [`IMAGE_COMPARISONS.md`](https://github.com/css4j/echosvg/blob/master/IMAGE_COMPARISONS.md) for a detailed description). The tests in this project can even compare the metadata of two images.
 
 <br/>
 
@@ -86,6 +82,6 @@ Batik's `PerformanceTest` is an obsolete class intended for performance measurem
 
 ## Conclusions
 
-EchoSVG has a largely improved, reliable test suite which is regularly run by Github CI. Batik now also runs a CI but many tests are being excluded from those runs (and those that aren't excluded are not 100% reproducible and may not run reliably in the future). In contrast, EchoSVG's CI runs more tests and only excludes the flaky `FontArabic` and `VerticalText`.
+EchoSVG has a largely improved, reliable test suite with more than a thousand tests, which is regularly run by Github CI. Batik now also runs a CI but many tests are being excluded from those runs (and those that aren't excluded are not 100% reproducible and may not run reliably in the future). In contrast, no tests are excluded from EchoSVG's CI.
 
 There is still some pending work to be able to execute some of the tests on non-Windows platforms, but this project has gone a long way in test manageability and reproducibility.
