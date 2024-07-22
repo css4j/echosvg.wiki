@@ -50,9 +50,9 @@ All of the rendering tests rely on comparing the produced image with a reference
 
 ## WMF tests
 
-One of the capabilities of the Batik `transcoder` module is to transform a [Windows Metafile](https://en.wikipedia.org/wiki/Windows_Metafile) document to SVG. When I executed the tests, I found that the conversion was hardware-dependent because Batik was using an archaic convention to transform inches to pixels, using the actual resolution of the device (which was something found in _very_ old Web specifications).
+One of the capabilities of the Batik `transcoder` module is to transform a [Windows Metafile](https://en.wikipedia.org/wiki/Windows_Metafile) document to SVG. When I executed the tests, I found that the conversion was hardware-dependent because Batik was using an archaic convention to transform inches to pixels, using the actual resolution of the device (which was something found in _very_ old Web specifications). If one uses different length units to specify the sides of an object, this results in distorted shapes.
 
-I checked that Batik was producing images of a different size than other available WMF converters. A problem by itself, and yet another factor preventing test reproducibility.
+I checked that Batik was producing images where the drawn objects often had a different shape than those from other available WMF converters. A problem by itself, and yet another factor preventing test reproducibility.
 
 I fixed the problem with commit [`6ca74495`](https://github.com/css4j/echosvg/commit/6ca74495869dd4eeb1a4dd424deabe0a9b070506). The images from that commit speak by themselves (Batik vs EchoSVG):
 
