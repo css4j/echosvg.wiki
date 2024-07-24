@@ -40,7 +40,7 @@ void transcode(TranscoderInput input, TranscoderOutput output) throws Transcoder
 ```
 Different transcoders allow you to achieve different things, and in order to configure the transcoding you can set several transcoding hints, which are documented in the API javadocs. Not all of the hints apply to all the transcoders, but common ones that you may use are the following:
 
-### `KEY_DOCUMENT_ELEMENT`, `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI`
+### [`KEY_DOCUMENT_ELEMENT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT), [`KEY_DOCUMENT_ELEMENT_NAMESPACE_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT_NAMESPACE_URI)
 
 You only need to set those hints if you process SVG inside an HTML document, in which case you should do the following:
 
@@ -50,7 +50,7 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPA
 transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html");
 ```
 
-### `KEY_WIDTH`, `KEY_HEIGHT`
+### [`KEY_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_WIDTH), [`KEY_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_HEIGHT)
 
 Expressed in CSS pixels, let you scale the image.
 
@@ -59,7 +59,7 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_WIDTH, 600f);
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_HEIGHT, 600f);
 ```
 
-### `KEY_MEDIA`
+### [`KEY_MEDIA`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_MEDIA)
 
 Set a valid CSS medium.
 
@@ -67,7 +67,7 @@ Set a valid CSS medium.
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_MEDIA, "print");
 ```
 
-### `KEY_EXECUTE_ONLOAD`
+### [`KEY_EXECUTE_ONLOAD`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_EXECUTE_ONLOAD)
 
 Execute the script's `onload` event (Javascript is supported via [Rhino](https://github.com/mozilla/rhino) but should not be used on untrusted scripts, please read [SECURITY.md](https://github.com/css4j/echosvg/blob/master/SECURITY.md)).
 
@@ -75,7 +75,7 @@ Execute the script's `onload` event (Javascript is supported via [Rhino](https:/
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_EXECUTE_ONLOAD, Boolean.TRUE);
 ```
 
-### `KEY_SVG_SELECTOR`
+### [`KEY_SVG_SELECTOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_SVG_SELECTOR)
 
 If the SVG image is embedded inside an HTML document which contains several embedded SVGs, you can set a selector that points to the desired one.
 
@@ -83,7 +83,7 @@ If the SVG image is embedded inside an HTML document which contains several embe
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_SVG_SELECTOR, ".svgclass");
 ```
 
-### `KEY_DEFAULT_FONT_FAMILY`
+### [`KEY_DEFAULT_FONT_FAMILY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_DEFAULT_FONT_FAMILY)
 
 As the name implies, allows setting the default font family.
 
@@ -91,7 +91,7 @@ As the name implies, allows setting the default font family.
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Helvetica");
 ```
 
-### `KEY_USER_STYLESHEET_URI`
+### [`KEY_USER_STYLESHEET_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_USER_STYLESHEET_URI)
 
 A URI to a [user stylesheet](https://www.w3.org/TR/css-cascade-4/#cascade-origin-user) that can be employed to customize the styles.
 
@@ -99,7 +99,7 @@ A URI to a [user stylesheet](https://www.w3.org/TR/css-cascade-4/#cascade-origin
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_USER_STYLESHEET_URI, "file:///path/to/user.css");
 ```
 
-### `KEY_BACKGROUND_COLOR`
+### [`KEY_BACKGROUND_COLOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/ImageTranscoder.html#KEY_BACKGROUND_COLOR)
 
 For image transcoders only, allows setting a background color.
 
@@ -107,13 +107,58 @@ For image transcoders only, allows setting a background color.
 transcoder.addTranscodingHint(ImageTranscoder.KEY_BACKGROUND_COLOR, Color.cyan);
 ```
 
-### `KEY_QUALITY`
+### [`KEY_QUALITY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.html#KEY_QUALITY)
 
 For the JPEG transcoder only, sets the desired quality (0 to 1).
 
 ```java
 transcoder.addTranscodingHint(JPEGTranscoder.KEY_QUALITY, 0.86f);
 ```
+
+### [`KEY_COMPRESSION_LEVEL`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSION_LEVEL)
+
+Sets the compression level used in the PNG encoding (the default native encoder uses `9` by default, which is excessive for some use cases).
+
+```java
+transcoder.addTranscodingHint(PNGTranscoder.KEY_COMPRESSION_LEVEL, 4);
+```
+
+### [`KEY_KEYWORD_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_KEYWORD_TEXT)
+
+Embed textual information (like copyright, author, description, etc) in rendered PNG images.
+
+```java
+String[] text = { "Copyright", "Copyright © 2024 ACME Inc.",
+    "Description", "Bar chart",
+    "Software", "EchoSVG" };
+
+transcoder.addTranscodingHint(PNGTranscoder.KEY_KEYWORD_TEXT, text);
+```
+
+### [`KEY_COMPRESSED_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSED_TEXT)
+
+Embed compressed textual information (like copyright, author, description, etc) in rendered PNG images.
+
+```java
+String[] text = { "Copyright", "Copyright © 2024 ACME Inc.",
+    "Description", "Bar chart",
+    "Software", "EchoSVG" };
+
+transcoder.addTranscodingHint(PNGTranscoder.KEY_COMPRESSED_TEXT, text);
+```
+This one is like `KEY_KEYWORD_TEXT` but compressed.
+
+### [`KEY_INTERNATIONAL_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_INTERNATIONAL_TEXT)
+
+Embed internationalized textual information in rendered PNG images.
+
+```java
+String[] iText = { "Description", "en", "Description", "My image.",
+    "Description", "es", "Descripción", "Mi imagen." };
+
+transcoder.addTranscodingHint(PNGTranscoder.KEY_INTERNATIONAL_TEXT, iText);
+```
+
 <br/>
 
 ## Examples
