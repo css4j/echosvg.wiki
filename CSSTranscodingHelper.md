@@ -44,6 +44,20 @@ As an example of what the helper can do, please see this [test document](https:/
 
 <br/>
 
+## Use it as a direct replacement for a `Transcoder`
+
+Wrap your transcoder with the helper, and proceed with it:
+
+```java
+   Transcoder transcoder = new PNGTranscoder();
+
+   CSSTranscodingHelper helper = new CSSTranscodingHelper(transcoder);
+   helper.transcode(input, output);
+```
+and that's all.
+
+<br/>
+
 ### Configuring for Media Queries
 
 Media Queries use the SVG viewport dimensions by default, but you can set the dimensions used by queries by setting the `SVGAbstractTranscoder.KEY_WIDTH` and `SVGAbstractTranscoder.KEY_HEIGHT` transcoding hints. And the target medium (screen, print, etc.) can be set via the `SVGAbstractTranscoder.KEY_MEDIA` hint. 
@@ -59,12 +73,20 @@ For example:
    helper.getTranscoder().addTranscodingHint(SVGAbstractTranscoder.KEY_HEIGHT, 500);
 
    String uri = "https://www.example.com/my_image.svg";
-   java.io.Reader re = ... [SVG document reader]
+   java.io.Reader reader = ... [SVG document reader]
    java.io.OutputStream os = ... [where to write the image]
 
-   TranscoderOutput dst = new TranscoderOutput(os);
+   TranscoderOutput output = new TranscoderOutput(os);
 
-   helper.transcode(re, uri, dst, null);
+   helper.transcode(reader, uri, output, null);
+```
+or alternatively:
+```java
+   TranscoderInput input = new TranscoderInput(reader);
+   input.setURI(uri);
+   TranscoderOutput output = new TranscoderOutput(os);
+
+   helper.transcode(input, output);
 ```
 
 ### Dark mode
@@ -82,7 +104,16 @@ helper.setDarkMode(true);
 You can also render `<svg>` elements that are located inside an HTML document. By default, the first `<svg>` element (in document order) will be used, but you can point to a specific one using a CSS selector. For example:
 
 ```java
-helper.transcode(re, uri, dst, "#mySvg");
+helper.transcode(reader, uri, output, "#mySvg");
+```
+alternatively:
+```java
+   TranscoderInput input = new TranscoderInput(reader);
+   input.setURI(uri);
+   TranscoderOutput output = new TranscoderOutput(os);
+   helper.getTranscoder().addTranscodingHint(SVGAbstractTranscoder.KEY_SVG_SELECTOR, "#mySvg");
+
+   helper.transcode(input, output);
 ```
 
 And instead of the default XML parser (perfectly valid for XHTML) you can use an HTML one. You could use the [validator.nu HTML parser](https://github.com/validator/htmlparser) (one of the parsers used by the Firefox browser). For that, you have to add the dependency first:
