@@ -8,16 +8,13 @@ repositories {
             releasesOnly()
         }
         content {
-            includeGroup 'com.github.css4j'
             includeGroup 'io.sf.carte'
             includeGroup 'io.sf.jclf'
+            includeGroup 'io.sf.graphics'
         }
     }
 }
 ```
-
-please use that repository **only** for the artifact groups that it supplies (basically those listed in the above `includeGroup` statements).
-
 Then, in your `build.gradle` file you can list the dependencies, for example:
 
 ```groovy
