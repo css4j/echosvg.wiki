@@ -42,6 +42,18 @@ As you see, only this library renders the document as mandated by the SVG specif
 
 <br/>
 
+### Mermaid diagrams
+
+According to EchoSVG users, the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) is the only tool in any computer language, apart from the major browsers, that is able to render [Mermaid diagrams](https://mermaid.js.org/), although not always flawlessly.
+
+One example:
+
+![Mermaid sequence background diagram](https://raw.githubusercontent.com/css4j/echosvg/v1.2.2/test-references/samples/tests/spec2/foreign/mermaid-sequence-background.png)
+
+The EchoSVG test suite has well over a thousand tests, including a number of SVG images that Batik is unable to render.
+
+<br/>
+
 ### New features
 
 Apart from the bug fixes, the performance improvements and the aforementioned modular support, here is a summary of the new features in EchoSVG:
@@ -49,6 +61,8 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 - CSS Selectors level 4.
 
 - CSS Colors level 4 (and `color-mix()` from level 5).
+
+- Supports the `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units (only EchoSVG 2.0 or via `CSSTranscodingHelper`).
 
 - Other modern CSS (like custom properties or `@supports` rules) supported via [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper).
 
