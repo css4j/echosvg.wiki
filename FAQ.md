@@ -12,7 +12,7 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html"
 
 The first SVG element found is used as the new root, although you can pick a specific `svg` element if you use the [`KEY_SVG_SELECTOR` transcoding hint](https://github.com/css4j/echosvg/wiki/Transcoding#key_svg_selector).
 
-You could also use the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) which works similarly, although in that case you do not need to set `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` nor `KEY_DOCUMENT_ELEMENT`.
+You could also use the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) which works similarly, albeit in that case you do not need to set `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` nor `KEY_DOCUMENT_ELEMENT`.
 
 In the rest of the old API, you can't (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new SVG DOM document.
 
@@ -48,15 +48,15 @@ EchoSVG uses the `java.awt` package which is not available on Android. Although 
 
 ### Can I set CSS properties from Java code?
 
-EchoSVG's DOM implements an old version of the CSS Object Model and allows programmatic manipulation of CSS2 style sheets. If your styles are limited to CSS2 you can use it, but beware that the old `CSSValue` API is deprecated and may be replaced.
+Although EchoSVG implements an old version of the CSS Object Model, it allows programmatic manipulation of CSS style sheets.
 
-If you want to use modern CSS, you may want to process your document with [css4j](https://css4j.github.io/) first, then feed it to EchoSVG.
+If you want to use a more powerful CSS OM, you may want to pre-process your document with [css4j](https://css4j.github.io/) first, then feed it to EchoSVG.
 
 <br/>
 
 ### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
 
-For now, this project uses the old (and deprecated) `CSSValue` API. If you are interested in the switch to Typed OM, please comment on issue [#67](https://github.com/css4j/echosvg/issues/67).
+Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.0 is a first transition towards Typed OM.
 
 <br/>
 
@@ -107,14 +107,16 @@ You cannot assign to the ASF the copyright that you do not own.
 
 ## Modules
 
-### Where is the `echosvg-codec` jar file?
+### Where are the write adapters like `PNGTranscoderInternalCodecWriteAdapter`?
 
-The `codec` and `transcoder` jar files were a bit entangled in Apache Batik, as they have a runtime circular dependency there. And this often confused people, see:
+The `codec` and `transcoder` jar files were a bit entangled in Apache Batik, as they have a runtime circular dependency. And this often confused people, see:
 
 - https://stackoverflow.com/questions/45239099/apache-batik-no-writeadapter-is-available
 - https://bz.apache.org/bugzilla/show_bug.cgi?id=44682
 
-so in EchoSVG both modules were merged. As a result, there is no `codec` module or Jar file. You only need `echosvg-transcoder`.
+What's worse, in Batik a third module silently depends on `codec` at runtime but doesn't declare that in the POM, so in the end the circularity involves three modules.
+
+To fix that mess, in EchoSVG the `WriteAdapter` implementations were moved from `echosvg-codec` to the `transcoder.image` package of `echosvg-transcoder`.
 
 <br/>
 
@@ -140,6 +142,16 @@ extraJavaModuleInfo {
 or the [`moditect-gradle-plugin`](https://github.com/moditect/moditect-gradle-plugin).
 
 With [Maven](https://maven.apache.org/), you could use the [Moditect Maven plugin](https://github.com/moditect/moditect).
+
+<br/>
+
+## Security
+
+### My security scanner claims an XXE vulnerability in `SAXDocumentFactory.java`
+
+It is a false positive. The security scanner expects a feature like [`load-external-dtd`](https://xerces.apache.org/xerces2-j/features.html#nonvalidating.load-external-dtd) or `disallow-doctype-decl` being used, however [those configurations lead to data loss](https://css4j.github.io/resolver.html) when XML entities are used.
+
+EchoSVG uses the [xml-dtd](https://github.com/css4j/xml-dtd/) resolver as described in the aforementioned post.
 
 <br/>
 
