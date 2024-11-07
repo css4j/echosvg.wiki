@@ -64,7 +64,7 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - Supports the `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units (only EchoSVG 2.0 or via `CSSTranscodingHelper`).
 
-- Other modern CSS (like custom properties or `@supports` rules) supported via [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper).
+- Other modern CSS (like custom properties or `@supports` rules) is available in version 2.0 or, in 1.x, via [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper).
 
 - Several steps towards SVG2, like the namespaceless `href` attribute.
 
