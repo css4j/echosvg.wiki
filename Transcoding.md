@@ -50,6 +50,8 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPA
 transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html");
 ```
 
+Since EchoSVG 2.0 those hints are ignored by the SVG transcoders: if the input document is not SVG, it looks for an embedded SVG image via [KEY_SVG_SELECTOR](#KEY_SVG_SELECTOR), or picks the first one if that hint is not set.
+
 ### [`KEY_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_WIDTH), [`KEY_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_HEIGHT)
 
 Expressed in CSS pixels, let you scale the image.
@@ -65,6 +67,24 @@ Set a valid CSS medium.
 
 ```java
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_MEDIA, "print");
+```
+
+### [`KEY_PREFERS_COLOR_SCHEME`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_PREFERS_COLOR_SCHEME) [2.0]
+
+The [preferred color scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme), for use in Media Queries.
+
+```java
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_PREFERS_COLOR_SCHEME, "dark");
+```
+
+### [`KEY_RESOLUTION_DPI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_RESOLUTION_DPI) [2.0]
+
+The resolution expressed in `dpi`. If not set, the resolution will be computed from `KEY_PIXEL_UNIT_TO_MILLIMETER` if present.
+
+Default is `96`.
+
+```java
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_RESOLUTION_DPI, 72f);
 ```
 
 ### [`KEY_EXECUTE_ONLOAD`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_EXECUTE_ONLOAD)
