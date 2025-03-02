@@ -1,4 +1,4 @@
-If you are managing your classpath manually instead of using the dependency automation provided by tools like Gradle or Maven, you may find useful to build a _uber jar_ which is a bundle of EchoSVG plus all of its dependencies. You can create it from sources:
+If you are managing your classpath manually, instead of using the dependency automation provided by tools like Gradle or Maven, you may find useful to build a _uber jar_ which is a bundle of EchoSVG (or specific modules of it) plus all of its dependencies. Several of those jars are available from the [Releases](https://github.com/css4j/echosvg/releases) downloads, but you can also create them from sources:
 
 ```java
 git clone https://github.com/css4j/echosvg.git
@@ -24,7 +24,7 @@ Note that if you execute
 ```shell
 ./gradlew echosvg-all-jar-with-deps
 ```
-the resulting jar will be identical to `echosvg-all-<version>-alldeps.jar`.
+the resulting jar should be identical to `echosvg-all-<version>-alldeps.jar`.
 
 <br/>
 
