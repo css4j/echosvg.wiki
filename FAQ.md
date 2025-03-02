@@ -2,7 +2,7 @@
 
 ### Can I render an SVG image that is inlined inside an HTML document?
 
-If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, you can. First of all, set the following hints:
+If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, you can. In version 1.x you have to set the following hints (not in version 2.x):
 
 ```java
 transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT_NAMESPACE_URI,
@@ -12,7 +12,7 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html"
 
 The first SVG element found is used as the new root, although you can pick a specific `svg` element if you use the [`KEY_SVG_SELECTOR` transcoding hint](https://github.com/css4j/echosvg/wiki/Transcoding#key_svg_selector).
 
-You could also use the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) which works similarly, albeit in that case you do not need to set `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` nor `KEY_DOCUMENT_ELEMENT`.
+You could also use the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) which works similarly.
 
 In the rest of the old API, you can't (please see [#40](https://github.com/css4j/echosvg/issues/40)). You have to import the SVG subtree into a new SVG DOM document.
 
@@ -22,17 +22,27 @@ In the rest of the old API, you can't (please see [#40](https://github.com/css4j
 
 See above, you have to appropriately set the `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` and `KEY_DOCUMENT_ELEMENT` hints.
 
+_Note: this should not be a problem in version 2.0 or higher._
+
 <br/>
 
 ### Exception: `NoClassDefFoundError: io/sf/carte/doc/style/css/nsac/Parser`
 
 This arises when your build process does not use the provided dependency metadata, and you do not have [css4j](https://github.com/css4j/css4j/releases) in your classpath or modulepath.
 
+You may want to consider using one of the [fat jars](https://github.com/css4j/echosvg/wiki/Uber-Jar) that this project provides, like `echosvg-transcoder-svg-<version>-with-deps.jar` or even the full `echosvg-all-<version>-alldeps.jar`.
+
+Look at the downloads provided at the [Releases](https://github.com/css4j/echosvg/releases) page.
+
 <br/>
 
 ### Exception: `NoClassDefFoundError: io/sf/carte/doc/xml/dtd/DefaultEntityResolver`
 
 This happens when your build process does not use the provided dependency metadata, and you do not have [xml-dtd](https://github.com/css4j/xml-dtd/releases) in your classpath or modulepath.
+
+You may want to consider using one of the [fat jars](https://github.com/css4j/echosvg/wiki/Uber-Jar) that this project provides, like `echosvg-transcoder-svg-<version>-with-deps.jar` or even the full `echosvg-all-<version>-alldeps.jar`.
+
+Look at the downloads provided at the [Releases](https://github.com/css4j/echosvg/releases) page.
 
 <br/>
 
@@ -48,7 +58,7 @@ EchoSVG uses the `java.awt` package which is not available on Android. Although 
 
 ### Can I set CSS properties from Java code?
 
-Although EchoSVG implements an old version of the CSS Object Model, it allows programmatic manipulation of CSS style sheets.
+EchoSVG implements part of the CSS Object Model, and allows programmatic manipulation of CSS style sheets.
 
 If you want to use a more powerful CSS OM, you may want to pre-process your document with [css4j](https://css4j.github.io/) first, then feed it to EchoSVG.
 
@@ -56,7 +66,7 @@ If you want to use a more powerful CSS OM, you may want to pre-process your docu
 
 ### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
 
-Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.0 is a first transition towards Typed OM.
+Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.0 is a first transition towards Typed OM. In 2.0 you can use the Typed OM API from both Java and document-embedded Javascript scripts. Your scripts won't be 100% compatible with browsers though (more work is required for that).
 
 <br/>
 
@@ -120,28 +130,71 @@ To fix that mess, in EchoSVG the `WriteAdapter` implementations were moved from 
 
 <br/>
 
-### [0.1.x only] `java.lang.module.FindException: Module xalan not found, required by io.sf.carte.echosvg.dom`
+### Can I have EchoSVG and Apache Batik in the same classpath?
 
-The module system is refusing to create a filename-based module name from the Xalan jar file because [it is finding a declaration of a non-existent service provider](https://issues.apache.org/jira/browse/XALANJ-2632).
+Yes, but in your build you have to configure exclusions for the `xml-apis-ext` (EchoSVG provides an improved replacement) and `xml-apis` artifacts, also add the `org.w3c.css:sac` artifact.
 
-The solution is to upgrade to EchoSVG 0.2 or later (that do not depend on Xalan) but if you cannot do that, the workaround is to use a plugin to force the declaration of a module name.
+In Apache Maven:
 
-With [Gradle](https://gradle.org/) you can use either the [`extra-java-module-info`](https://plugins.gradle.org/plugin/org.gradlex.extra-java-module-info) plugin:
-
-```groovy
-plugins {
-  id 'org.gradlex.extra-java-module-info' version '1.4.2'
-}
-
-extraJavaModuleInfo {
-  failOnMissingModuleInfo.set(false)
-  automaticModule('xalan:xalan', 'xalan')
-}
+```xml
+<dependency>
+    <groupId>org.apache.xmlgraphics</groupId>
+    <artifactId>batik-transcoder</artifactId>
+    <version>1.18</version>
+    <scope>compile</scope>
+    <exclusions>
+        <exclusion>
+            <!-- Already available from java.xml -->
+            <groupId>xml-apis</groupId>
+            <!-- Use EchoSVG dependencies instead of xml-apis-ext -->
+            <artifactId>xml-apis-ext</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+<dependency>
+    <groupId>org.apache.xmlgraphics</groupId>
+    <artifactId>batik-codec</artifactId>
+    <version>1.18</version>
+    <scope>compile</scope>
+    <exclusions>
+        <exclusion>
+            <!-- Already available from java.xml -->
+            <groupId>xml-apis</groupId>
+            <!-- Use EchoSVG dependencies instead of xml-apis-ext -->
+            <artifactId>xml-apis-ext</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+<!-- Needed due to xml-apis-ext exclusion -->
+<dependency>
+    <groupId>org.w3c.css</groupId>
+    <artifactId>sac</artifactId>
+    <version>1.3</version>
+</dependency>
 ```
 
-or the [`moditect-gradle-plugin`](https://github.com/moditect/moditect-gradle-plugin).
+In Gradle:
 
-With [Maven](https://maven.apache.org/), you could use the [Moditect Maven plugin](https://github.com/moditect/moditect).
+```groovy
+dependencies {
+    // Other dependencies go here
+
+    implementation ('org.apache.xmlgraphics:batik-transcoder:1.18') {
+        // Already available from java.xml
+        exclude group: 'xml-apis', module: 'xml-apis'
+        // Use EchoSVG dependencies instead
+        exclude group: 'xml-apis', module: 'xml-apis-ext'
+    }
+    implementation ('org.apache.xmlgraphics:batik-codec:1.18') {
+        // Already available from java.xml
+        exclude group: 'xml-apis', module: 'xml-apis'
+        // Use EchoSVG dependencies instead
+        exclude group: 'xml-apis', module: 'xml-apis-ext'
+    }
+    implementation 'org.w3c.css:sac:1.3' // Required due to xml-apis-ext exclusion
+}
+```
+The API dependencies that EchoSVG uses not only are properly modularized, they also support modern SVG and CSSOM interfaces while being compatible with the old `xml-apis-ext`.
 
 <br/>
 
