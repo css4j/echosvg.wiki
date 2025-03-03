@@ -82,4 +82,6 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - DOM has `matches()`, `querySelector()` and `querySelectorAll()` from the [modern DOM standard](https://dom.spec.whatwg.org/#dom-parentnode-queryselector).
 
+- For compatibility with the latest Java versions, `CleanerThread` now shuts itself down and has gained a [shutdown()](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.util/io/sf/carte/echosvg/util/CleanerThread.html#shutdown()) method (for faster termination).
+
 If you still have questions about the fork or why to use EchoSVG instead of Batik, please check for an existing [discussion](https://github.com/css4j/echosvg/discussions) about it, or open a new one.
