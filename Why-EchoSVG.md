@@ -62,21 +62,21 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - CSS Colors level 4 (and `color-mix()` from level 5).
 
-- Supports the `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units (only EchoSVG 2.0 or via `CSSTranscodingHelper`).
+- The `turn`, `Q`, `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units.
 
-- Other modern CSS (like custom properties or `@supports` rules) is available in version 2.0 or, in 1.x, via [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper).
+- Other modern CSS (like custom properties or `@supports` rules).
 
 - Several steps towards SVG2, like the namespaceless `href` attribute.
 
-- PNG codecs support ICC color profiles (applied automatically when the profile isn't built-in).
+- PNG codecs support ICC color profiles (applied automatically).
 
-- Support for color profiles (even in rasterized embedded images) and new text attributes in the [SVG Generator](https://github.com/css4j/echosvg/wiki/SVG-Generator).
+- Support for color profiles (even in rasterized embedded images) and new text attributes in the [`SVGGraphics2D`](https://github.com/css4j/echosvg/wiki/SVG-Generator) Generator.
 
 - Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
 
-- Configurable compression level for PNG images in `PNGTranscoder` and the SVG Generator.
+- Configurable compression level for PNG images in [`PNGTranscoder`](https://github.com/css4j/echosvg/wiki/Transcoding#key_compression_level) and the [SVG Generator](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/SVGGeneratorContext.html#setCompressionLevel(java.lang.Integer)).
 
-- New rendering hints allow embedding textual information (like copyright, author, description, etc) in rendered PNG images.
+- New rendering hints allow [embedding textual information](https://github.com/css4j/echosvg/wiki/Transcoding#key_keyword_text) (like copyright, author, description, etc) in rendered PNG images.
 
 - You can specify an encoding in `TranscoderInput`.
 
