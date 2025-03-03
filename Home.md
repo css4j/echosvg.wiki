@@ -2,21 +2,81 @@
 
 EchoSVG is a fork of Apache Batik, a Java based toolkit for applications which handle images in the Scalable Vector Graphics (SVG) format for various purposes, such as viewing, generation or manipulation.
 
-Supports [level 4 CSS selectors](https://www.w3.org/TR/selectors-4/) and [level 4 colors](https://www.w3.org/TR/css-color-4/) (including colors with alpha channel), as well as many other improvements over Batik.
+This project is a vast improvement over Batik.
 
 <br/>
 
 ## SVG support
 
-Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification and a few bits of [SVG2](https://www.w3.org/TR/SVG2/) (like the namespaceless `href` attribute).
+Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification and has some support of [SVG2](https://www.w3.org/TR/SVG2/) (like the namespaceless `href` attribute).
 
 <br/>
 
 ## CSS support
 
-The SVG 1.1 standard is based on CSS2, however EchoSVG supports level 4 colors (albeit with gamut mapping to the sRGB color space), as well as level 4 selectors.
+EchoSVG supports most of modern CSS:
 
-And with the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper), it can render many documents that use modern CSS. For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v1.0.1/samples/tests/spec2/styling/css3.html).
+- [Level 4 CSS selectors](https://www.w3.org/TR/selectors-4/).
+```css
+text:nth-child(-n + 3) {
+  font: 14pt var(--my-font);
+}
+```
+
+- [Level 4 colors](https://www.w3.org/TR/css-color-4/) (including colors with alpha channel) and [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix) from Level 5. Not only you can transcode SVG to an image with an embedded color profile, but also generate SVG with colors of arbitrary color spaces via `SVGGraphics2D`.
+
+```css
+fill: color(display-p3 .4 .25 .11 / .8);
+```
+
+- Custom properties ([`var()` function](https://developer.mozilla.org/en-US/docs/Web/CSS/var)).
+```css
+fill: var(--my-color, blue);
+```
+
+- The [`@property` rule](https://developer.mozilla.org/en-US/docs/Web/CSS/@property) (registered custom properties).
+```css
+@property --my-length {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 4px;
+}
+```
+
+- [`@supports` rules](https://developer.mozilla.org/en-US/docs/Web/CSS/@supports).
+```css
+@supports (color: oklch(67% 0.18 270)) {
+  g {
+    --my-color: oklch(45% 0.3 264);
+    --my-stroke-width: calc(1px + var(--my-length));
+  }
+}
+```
+
+- Level 4 Media Queries, including the [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) media feature. You can match the different media queries through transcoding hints like [`KEY_PREFERS_COLOR_SCHEME`](https://github.com/css4j/echosvg/wiki/Transcoding#key_prefers_color_scheme), [`KEY_MEDIA`](https://github.com/css4j/echosvg/wiki/Transcoding#key_media) or [`KEY_WIDTH`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
+```css
+@media screen and (300px < width <= 1000px) and (prefers-color-scheme: light) {
+  text.myclass {
+    font-size: calc(var(--my-FontSize) + 2pt);
+  }
+}
+```
+See also other hints that are used in Media Queries, like [`KEY_MEDIA`](https://github.com/css4j/echosvg/wiki/Transcoding#key_media) or [`KEY_WIDTH`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
+
+- The `turn`, `Q`, `vw`, `vh`, `vmin`, `vmax`, `lh`, `rlh`, `rem` and `rex` [units](https://www.w3.org/TR/css-values-4/#lengths).
+
+- [`calc()`](https://developer.mozilla.org/en-US/docs/Web/CSS/calc) expressions, both in CSS properties/attributes and non-CSS attributes. You can write `y = "calc(30% + 2vmin)"` for example, like you'd do with modern web browsers.
+
+- The [advanced `attr()` value](https://una.im/advanced-attr/).
+```css
+ellipse {
+  fill: attr(data-color type(<color>), #22a);
+}
+```
+
+- The `initial`, `unset` and `revert` CSS-wide keywords.
+
+For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.0/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
@@ -40,7 +100,7 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [Using EchoSVG in a Maven project](https://github.com/css4j/echosvg/wiki/Maven-Notes)
 
-- [Using EchoSVG from a Uber Jar](https://github.com/css4j/echosvg/wiki/Uber-Jar) (not recommended)
+- [Running EchoSVG from a Uber Jar](https://github.com/css4j/echosvg/wiki/Uber-Jar)
 
 - [Transcoding basics](https://github.com/css4j/echosvg/wiki/Transcoding)
 
