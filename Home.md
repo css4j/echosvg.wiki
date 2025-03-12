@@ -61,7 +61,7 @@ fill: var(--my-color, blue);
   }
 }
 ```
-See also other hints that are used in Media Queries, like [`KEY_MEDIA`](https://github.com/css4j/echosvg/wiki/Transcoding#key_media) or [`KEY_HEIGHT`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
+See also other hints that are used in Media Queries, like [`KEY_RESOLUTION_DPI`](https://github.com/css4j/echosvg/wiki/Transcoding#key_resolution_dpi) or [`KEY_HEIGHT`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
 
 - The `turn`, `Q`, `vw`, `vh`, `vmin`, `vmax`, `lh`, `rlh`, `rem` and `rex` [units](https://www.w3.org/TR/css-values-4/#lengths).
 
