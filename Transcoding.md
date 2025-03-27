@@ -1,14 +1,14 @@
 EchoSVG supports converting a few formats from and to SVG, for example:
 
-- [SVG to PNG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.java)
+- SVG to PNG: [(source)](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-svg/src/main/java/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.java) [(javadoc)](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html)
 
-- [SVG to JPEG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.java)
+- SVG to JPEG: [(source)](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-svg/src/main/java/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.java) [(javadoc)](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.html)
 
-- [SVG to TIFF](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/image/TIFFTranscoder.java)
+- SVG to TIFF: [(source)](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-svg/src/main/java/io/sf/carte/echosvg/transcoder/image/TIFFTranscoder.java) [(javadoc)](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/TIFFTranscoder.html)
 
-- [WMF to SVG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/wmf/tosvg/WMFTranscoder.java)
+- WMF to SVG: [(source)](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-tosvg/src/main/java/io/sf/carte/echosvg/transcoder/wmf/tosvg/WMFTranscoder.java) [(javadoc)](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.tosvg/io/sf/carte/echosvg/transcoder/wmf/tosvg/WMFTranscoder.html)
 
-- [SVG to SVG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/svg2svg/SVGTranscoder.java), or [pretty-printing SVG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/svg2svg/PrettyPrinter.java)
+- [SVG to SVG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-svg2svg/src/main/java/io/sf/carte/echosvg/transcoder/svg2svg/SVGTranscoder.java), or [pretty-printing SVG](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-svg2svg/src/main/java/io/sf/carte/echosvg/transcoder/svg2svg/PrettyPrinter.java)
 
 <br/>
 
@@ -16,10 +16,30 @@ EchoSVG supports converting a few formats from and to SVG, for example:
 
 First, you have to declare a dependency on the `echosvg-transcoder` module in your build, for example in Gradle you would put the following in your `build.gradle` file (see [Gradle Notes](https://github.com/css4j/echosvg/wiki/Gradle-Notes) for more information):
 
+```groovy
+repositories {
+    maven {
+        url = "https://css4j.github.io/maven/"
+        mavenContent {
+            releasesOnly()
+        }
+        content {
+            includeGroupByRegex 'io\\.sf\\..*'
+        }
+    }
+}
+```
+
 Then, in your `build.gradle` file you can list the dependencies, for example:
 ```groovy
 dependencies {
     implementation "io.sf.carte:echosvg-transcoder:${echosvgVersion}"
+}
+```
+If you won't use all of the transcoders, just use the sub-module that you need. For example, to convert SVGs to images:
+```groovy
+dependencies {
+    implementation "io.sf.carte:echosvg-transcoder-svg:${echosvgVersion}"
 }
 ```
 or the equivalent if you use Maven (please read [Maven Notes](https://github.com/css4j/echosvg/wiki/Maven-Notes) first).
@@ -29,18 +49,24 @@ If your project is modular, do not forget
 ```java
 requires io.sf.carte.echosvg.transcoder
 ```
+or, if you use the svg-to-image sub-module as in the previous example:
+
+```java
+requires io.sf.carte.echosvg.transcoder.svg
+```
+
 <br/>
 
 ## API
 
-The base interface for transcoding is [`Transcoder`](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/Transcoder.java), and there you will find a single method used to transcode, which takes [input](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/TranscoderInput.java) and [output](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder/src/main/java/io/sf/carte/echosvg/transcoder/TranscoderOutput.java) objects:
+The base interface for transcoding is [`Transcoder`](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-api/src/main/java/io/sf/carte/echosvg/transcoder/Transcoder.java), and there you will find a single method used to transcode, which takes [input](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-api/src/main/java/io/sf/carte/echosvg/transcoder/TranscoderInput.java) and [output](https://github.com/css4j/echosvg/blob/master/echosvg-transcoder-api/src/main/java/io/sf/carte/echosvg/transcoder/TranscoderOutput.java) objects:
 
 ```java
 void transcode(TranscoderInput input, TranscoderOutput output) throws TranscoderException;
 ```
 Different transcoders allow you to achieve different things, and in order to configure the transcoding you can set several transcoding hints, which are documented in the API javadocs. Not all of the hints apply to all the transcoders, but common ones that you may use are the following:
 
-### [`KEY_DOCUMENT_ELEMENT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT), [`KEY_DOCUMENT_ELEMENT_NAMESPACE_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT_NAMESPACE_URI)
+### [`KEY_DOCUMENT_ELEMENT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT), [`KEY_DOCUMENT_ELEMENT_NAMESPACE_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/XMLAbstractTranscoder.html#KEY_DOCUMENT_ELEMENT_NAMESPACE_URI)
 
 You only need to set those hints if you process SVG inside an HTML document, in which case you should do the following:
 
@@ -52,7 +78,7 @@ transcoder.addTranscodingHint(XMLAbstractTranscoder.KEY_DOCUMENT_ELEMENT, "html"
 
 Since EchoSVG 2.0 those hints are ignored by the SVG transcoders: if the input document is not SVG, it looks for an embedded SVG image via [`KEY_SVG_SELECTOR`](#KEY_SVG_SELECTOR), or picks the first one if that hint is not set.
 
-### [`KEY_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_WIDTH), [`KEY_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_HEIGHT)
+### [`KEY_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_WIDTH), [`KEY_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_HEIGHT)
 
 Expressed in CSS pixels, let you scale the image.
 
@@ -61,7 +87,7 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_WIDTH, 600f);
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_HEIGHT, 600f);
 ```
 
-### [`KEY_MEDIA`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_MEDIA)
+### [`KEY_MEDIA`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_MEDIA)
 
 Set a valid CSS medium.
 
@@ -69,7 +95,7 @@ Set a valid CSS medium.
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_MEDIA, "print");
 ```
 
-### [`KEY_PREFERS_COLOR_SCHEME`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_PREFERS_COLOR_SCHEME)
+### [`KEY_PREFERS_COLOR_SCHEME`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_PREFERS_COLOR_SCHEME)
 
 The [preferred color scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme), for use in Media Queries.
 
@@ -79,7 +105,7 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_PREFERS_COLOR_SCHEME, "d
 
 _Requires version 2.0 or higher._
 
-### [`KEY_RESOLUTION_DPI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_RESOLUTION_DPI)
+### [`KEY_RESOLUTION_DPI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_RESOLUTION_DPI)
 
 The resolution expressed in `dpi`. If not set, the resolution will be computed from `KEY_PIXEL_UNIT_TO_MILLIMETER` if present.
 
@@ -91,7 +117,7 @@ transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_RESOLUTION_DPI, 72f);
 
 _Requires version 2.0 or higher._
 
-### [`KEY_EXECUTE_ONLOAD`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_EXECUTE_ONLOAD)
+### [`KEY_EXECUTE_ONLOAD`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_EXECUTE_ONLOAD)
 
 Execute the script's `onload` event (Javascript is supported via [Rhino](https://github.com/mozilla/rhino) but should not be used on untrusted scripts, please read [SECURITY.md](https://github.com/css4j/echosvg/blob/master/SECURITY.md)).
 
@@ -99,7 +125,7 @@ Execute the script's `onload` event (Javascript is supported via [Rhino](https:/
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_EXECUTE_ONLOAD, Boolean.TRUE);
 ```
 
-### [`KEY_SVG_SELECTOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_SVG_SELECTOR)
+### [`KEY_SVG_SELECTOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_SVG_SELECTOR)
 
 If the SVG image is embedded inside an HTML document which contains several embedded SVGs, you can set a selector that points to the desired one.
 
@@ -107,7 +133,7 @@ If the SVG image is embedded inside an HTML document which contains several embe
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_SVG_SELECTOR, ".svgclass");
 ```
 
-### [`KEY_DEFAULT_FONT_FAMILY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_DEFAULT_FONT_FAMILY)
+### [`KEY_DEFAULT_FONT_FAMILY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_DEFAULT_FONT_FAMILY)
 
 As the name implies, allows setting the default font family.
 
@@ -115,7 +141,7 @@ As the name implies, allows setting the default font family.
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_FONT_FAMILY, "Helvetica");
 ```
 
-### [`KEY_USER_STYLESHEET_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_USER_STYLESHEET_URI)
+### [`KEY_USER_STYLESHEET_URI`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_USER_STYLESHEET_URI)
 
 A URI to a [user stylesheet](https://www.w3.org/TR/css-cascade-4/#cascade-origin-user) that can be employed to customize the styles.
 
@@ -123,7 +149,7 @@ A URI to a [user stylesheet](https://www.w3.org/TR/css-cascade-4/#cascade-origin
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_USER_STYLESHEET_URI, "file:///path/to/user.css");
 ```
 
-### [`KEY_BACKGROUND_COLOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/ImageTranscoder.html#KEY_BACKGROUND_COLOR)
+### [`KEY_BACKGROUND_COLOR`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/ImageTranscoder.html#KEY_BACKGROUND_COLOR)
 
 For image transcoders only, allows setting a background color.
 
@@ -131,7 +157,7 @@ For image transcoders only, allows setting a background color.
 transcoder.addTranscodingHint(ImageTranscoder.KEY_BACKGROUND_COLOR, Color.cyan);
 ```
 
-### [`KEY_QUALITY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.html#KEY_QUALITY)
+### [`KEY_QUALITY`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/JPEGTranscoder.html#KEY_QUALITY)
 
 For the JPEG transcoder only, sets the desired quality (0 to 1).
 
@@ -139,7 +165,7 @@ For the JPEG transcoder only, sets the desired quality (0 to 1).
 transcoder.addTranscodingHint(JPEGTranscoder.KEY_QUALITY, 0.86f);
 ```
 
-### [`KEY_COMPRESSION_LEVEL`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSION_LEVEL)
+### [`KEY_COMPRESSION_LEVEL`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSION_LEVEL)
 
 Sets the compression level used in the PNG encoding (the default native encoder uses `9` by default, which is excessive for some use cases).
 
@@ -147,7 +173,7 @@ Sets the compression level used in the PNG encoding (the default native encoder 
 transcoder.addTranscodingHint(PNGTranscoder.KEY_COMPRESSION_LEVEL, 4);
 ```
 
-### [`KEY_KEYWORD_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_KEYWORD_TEXT)
+### [`KEY_KEYWORD_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_KEYWORD_TEXT)
 
 Embed textual information (like copyright, author, description, etc) in rendered PNG images.
 
@@ -159,7 +185,7 @@ String[] text = { "Copyright", "Copyright © 2024 ACME Inc.",
 transcoder.addTranscodingHint(PNGTranscoder.KEY_KEYWORD_TEXT, text);
 ```
 
-### [`KEY_COMPRESSED_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSED_TEXT)
+### [`KEY_COMPRESSED_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_COMPRESSED_TEXT)
 
 Embed compressed textual information (like copyright, author, description, etc) in rendered PNG images.
 
@@ -172,7 +198,7 @@ transcoder.addTranscodingHint(PNGTranscoder.KEY_COMPRESSED_TEXT, text);
 ```
 This one is like `KEY_KEYWORD_TEXT` but compressed.
 
-### [`KEY_INTERNATIONAL_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_INTERNATIONAL_TEXT)
+### [`KEY_INTERNATIONAL_TEXT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.svg/io/sf/carte/echosvg/transcoder/image/PNGTranscoder.html#KEY_INTERNATIONAL_TEXT)
 
 Embed internationalized textual information in rendered PNG images.
 
