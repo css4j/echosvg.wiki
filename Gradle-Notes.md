@@ -3,7 +3,7 @@ If your Gradle project depends on EchoSVG, you can use this project's own Maven 
 ```groovy
 repositories {
     maven {
-        url "https://css4j.github.io/maven/"
+        url = "https://css4j.github.io/maven/"
         mavenContent {
             releasesOnly()
         }
