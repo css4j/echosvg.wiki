@@ -303,6 +303,6 @@ try (FileReader reader = new FileReader(originFile, StandardCharsets.UTF_8);
 ```
 <br/>
 
-## Modern CSS with `CSSTranscodingHelper`
+## Foreign elements with `CSSTranscodingHelper`
 
-If you need support for more modern CSS than the basic `Transcoder` infrastructure provides, give the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) a try. It is basically a wrapper over the transcoder, with support for recent CSS and (to some extent) foreign elements.
+If your images include foreign elements, give the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) a try. It is basically a wrapper over the transcoder, with a CSS layout engine and limited support for foreign elements.
