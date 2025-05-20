@@ -112,8 +112,6 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 
 - [FAQ](https://github.com/css4j/echosvg/wiki/FAQ)
 
-- API: [compressed javadoc archive](https://github.com/css4j/echosvg/releases/download/v1.0.1/echosvg-modular-javadocs-1.0.1.7z) (please use the [7-zip archiver](https://www.7-zip.org/) to uncompress)
-
 - API: [Online javadocs](https://carte.sourceforge.io/api/echosvg/)
 
 <br/>
