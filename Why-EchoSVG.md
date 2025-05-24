@@ -64,7 +64,7 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - The `turn`, `Q`, `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units.
 
-- Other modern CSS (like custom properties or `@supports` rules).
+- Other modern CSS (like custom properties, `@supports` rules or CSS nesting).
 
 - Several steps towards SVG2, like the namespaceless `href` attribute.
 
