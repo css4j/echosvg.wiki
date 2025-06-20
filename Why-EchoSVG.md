@@ -70,7 +70,7 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - PNG codecs support ICC color profiles (applied automatically).
 
-- Support for color profiles (even in rasterized embedded images) and new text attributes in the [`SVGGraphics2D`](https://github.com/css4j/echosvg/wiki/SVG-Generator) Generator.
+- Support for color profiles (even in rasterized embedded images) and new text attributes (`STRIKETHROUGH` and `UNDERLINE`) in the [`SVGGraphics2D`](https://github.com/css4j/echosvg/wiki/SVG-Generator) Generator.
 
 - Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
 
