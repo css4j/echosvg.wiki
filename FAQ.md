@@ -1,5 +1,17 @@
 ## API
 
+### Can EchoSVG generate PDF images?
+
+No. Apache Batik depends on Apache FOP for producing PDF images (it has an undeclared runtime dependency on FOP):
+```java
+Class.forName("org.apache.fop.svg.PDFTranscoder");
+```
+And FOP depends on Apache Batik, so using it would be a mess. This was [EchoSVG issue #10](https://github.com/css4j/echosvg/issues/10).
+
+**EchoSVG does not produce PDF images.**
+
+<br/>
+
 ### Can I render an SVG image that is inlined inside an HTML document?
 
 If you use a transcoder that inherits from the `XMLAbstractTranscoder` class, you can. In version 1.x you have to set the following hints (not in version 2.x):
