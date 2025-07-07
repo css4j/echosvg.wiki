@@ -23,7 +23,7 @@ text:nth-child(-n + 3) {
 }
 ```
 
-- [Level 4 colors](https://www.w3.org/TR/css-color-4/) (including colors with alpha channel) and [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix) from Level 5. Not only you can transcode SVG to an image with an embedded color profile, but also generate SVG with colors of arbitrary color spaces via `SVGGraphics2D`.
+- [Level 4 colors](https://www.w3.org/TR/css-color-4/) (including colors with alpha channel) as well as [relative colors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors) and [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix) from Level 5. Not only you can transcode SVG to an image with an embedded color profile, but also generate SVG with colors of arbitrary color spaces via `SVGGraphics2D`.
 
 ```css
 fill: color(display-p3 .4 .25 .11 / .8);
