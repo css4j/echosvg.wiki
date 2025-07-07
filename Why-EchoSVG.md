@@ -60,7 +60,7 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - CSS Selectors level 4.
 
-- CSS Colors level 4 (and `color-mix()` from level 5).
+- CSS Colors level 4, relative colors and `color-mix()` from level 5.
 
 - The `turn`, `Q`, `lh`, `rlh`, `rem`, `rex`, `vh`, `vw`, `vmin` and `vmax` CSS length units.
 
