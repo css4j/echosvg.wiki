@@ -20,26 +20,26 @@ Which gives the following numbers:
  Batch                   1           94           73            0           21
  CSS                    24          763          338          333           92
  Groovy                  1           54           30           18            6
- Java                 1708       351940       184356       124434        43150
+ Java                 1724       354050       185806       124787        43457
  JavaScript             16         1949         1279          396          274
  JSON                    1           25           25            0            0
  Shell                   2          269          118          125           26
- SVG                   833       120442        92031        16801        11610
+ SVG                   836       121087        92563        16874        11650
  Plain Text             22         1985            0         1685          300
  XSL                     3          374          199          124           51
- XML                    23         1903         1079          683          141
+ XML                    14          827          457          304           66
 -------------------------------------------------------------------------------
  HTML                   26          422          355           49           18
  |- CSS                  2          125          110            4           11
  (Total)                            547          465           53           29
 -------------------------------------------------------------------------------
- Markdown                7          888            0          640          248
+ Markdown                7          887            0          639          248
  |- Groovy               1           23           17            5            1
  |- Java                 1            1            0            1            0
  |- Shell                2           45           45            0            0
- (Total)                            957           62          646          249
+ (Total)                            956           62          645          249
 ===============================================================================
- Total                2673       482004       280671       145352        55981
+ Total                2683       483682       282031       145398        56253
 ===============================================================================
 ```
 
@@ -62,19 +62,19 @@ which produces
  CSS                     1            6            1            4            1
  Groovy                  2          108           60           36           12
  HTML                   24          309          292            0           17
- Java                 1463       315063       162830       115031        37202
+ Java                 1470       315722       163243       115204        37275
  JSON                    1           25           25            0            0
  SVG                     1           54           35           16            3
  Plain Text              4          298            0          287           11
  XML                     2          260          164           45           51
 ===============================================================================
- Total                1498       316123       163407       115419        37297
+ Total                1505       316782       163820       115592        37370
 ===============================================================================
 ```
 
 ## Apache Batik comparison
 
-Despite EchoSVG supporting far more features than Apache Batik, the code bases have a similar size. However, note that Batik includes its own CSS parser while EchoSVG relies on the [css4j library](https://css4j.github.io/) main module for CSS parsing, `calc()` and other CSS-related functionalities. Excluding tests, that css4j module is about 79K LoC (to reproduce this figure, clone the css4j repository and run `tokei css4j/src/main css4j/buildSrc`).
+Despite EchoSVG supporting far more features than Apache Batik, the code bases have a similar size. However, note that Batik includes its own CSS parser while EchoSVG relies on the [css4j library](https://css4j.github.io/) main module for CSS parsing, `calc()` and other CSS-related functionalities. Excluding tests, that css4j module is about 88K LoC (to reproduce this figure, clone the css4j repository and run `tokei css4j/src/main css4j/buildSrc`).
 
 So for the full Apache Batik we have:
 
