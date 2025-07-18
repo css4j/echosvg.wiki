@@ -65,7 +65,7 @@ fill: var(--my-color, blue);
 ```
 See also other hints that are used in Media Queries, like [`KEY_RESOLUTION_DPI`](https://github.com/css4j/echosvg/wiki/Transcoding#key_resolution_dpi) or [`KEY_HEIGHT`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
 
-- CSS nesting, like what is [shown in this test](https://github.com/css4j/echosvg/blob/v2.1/samples/tests/spec2/styling/nesting.svg?short_path=1e14158). See MDN's [Using CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting) for information on how to use nesting.
+- CSS nesting, like what is [shown in this test](https://github.com/css4j/echosvg/blob/v2.2/samples/tests/spec2/styling/nesting.svg?short_path=1e14158). See MDN's [Using CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting) for information on how to use nesting.
 
 - The `turn`, `Q`, `vw`, `vh`, `vmin`, `vmax`, `lh`, `rlh`, `rem` and `rex` [units](https://www.w3.org/TR/css-values-4/#lengths).
 
@@ -80,7 +80,7 @@ ellipse {
 
 - The `initial`, `unset` and `revert` CSS-wide keywords.
 
-For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.0/samples/tests/spec2/styling/css3.html).
+For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.2/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
@@ -128,4 +128,6 @@ The software is available under an Apache 2.0 license but some of the files in t
 
 ## Important Note
 
-This project is not available from Maven Central, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ), see also [issue #95](https://github.com/css4j/echosvg/issues/95). The project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
+This project is not available from Sonatype's repository (popularly known as 'Maven Central'), as its maintainer [does not accept Sonatype's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ), see also [issue #95](https://github.com/css4j/echosvg/issues/95). The project distributes its artifacts through the [css4j Maven repository](https://css4j.github.io/maven/).
+
+Note that the Apache Software Foundation similarly claims to produce only source releases, and that they do not formally upload their artifacts to the 'Central' repository (allegedly they are uploaded by unrelated people, [see for example this comment in the Xerces issue tracker](https://issues.apache.org/jira/browse/XERCESJ-1783?focusedCommentId=17995792&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-17995792)).
