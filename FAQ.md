@@ -2,13 +2,11 @@
 
 ### Can EchoSVG generate PDF images?
 
-No. Apache Batik depends on Apache FOP for producing PDF images (it has an undeclared runtime dependency on FOP):
+No, and neither does Batik. Apache FOP does produce PDF images and depends on Apache Batik, which in turn has an undeclared runtime dependency on FOP:
 ```java
 Class.forName("org.apache.fop.svg.PDFTranscoder");
 ```
-And FOP depends on Apache Batik, so using it would be a mess. This was [EchoSVG issue #10](https://github.com/css4j/echosvg/issues/10).
-
-**EchoSVG does not produce PDF images.**
+You could use EchoSVG to generate richer SVG than Batik can, and then use FOP to produce the PDF images, but that would mean carrying both EchoSVG and Batik in your application (and be limited to Batik's transcoding abilities).
 
 <br/>
 
@@ -34,7 +32,7 @@ In the rest of the old API, you can't (please see [#40](https://github.com/css4j
 
 See above, you have to appropriately set the `KEY_DOCUMENT_ELEMENT_NAMESPACE_URI` and `KEY_DOCUMENT_ELEMENT` hints.
 
-_Note: this should not be a problem in version 2.0 or higher._
+_Note: this should not be a problem in version 2.0 and higher._
 
 <br/>
 
@@ -78,7 +76,15 @@ If you want to use a more powerful CSS OM, you may want to pre-process your docu
 
 ### Does this project support [Houdini's Typed OM](https://www.w3.org/TR/css-typed-om-1/)?
 
-Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.0 is a first transition towards Typed OM. In 2.0 you can use the Typed OM API from both Java and document-embedded Javascript scripts. Your scripts won't be 100% compatible with browsers though (more work is required for that).
+Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.x is a first transition towards Typed OM. In 2.x you can use the Typed OM API from both Java and document-embedded Javascript scripts. Your scripts won't be 100% compatible with browsers though (more work is required for that).
+
+<br/>
+
+## Java platform
+
+### Can I run EchoSVG on Java 8?
+
+Yes, although version 8 support will be removed during 2026.
 
 <br/>
 
@@ -101,6 +107,8 @@ As well as the MDN reference for the `viewBox`: https://developer.mozilla.org/en
 ### Is this project available from Maven Central?
 
 No it is not, as its maintainer [does not accept Maven Central's Terms of Use](https://groups.google.com/g/css4j/c/op5jIoINb3M/m/IiiN-LfkDAAJ) (see [issue #95](https://github.com/css4j/echosvg/issues/95)). The distribution is through the [css4j Maven repository](https://css4j.github.io/maven/) instead.
+
+Submitting to Central is like giving a blank check to the company that runs it, with retroactive acceptance of future changes in the terms of artifact distribution.
 
 <br/>
 
@@ -152,7 +160,7 @@ In Apache Maven:
 <dependency>
     <groupId>org.apache.xmlgraphics</groupId>
     <artifactId>batik-transcoder</artifactId>
-    <version>1.18</version>
+    <version>1.19</version>
     <scope>compile</scope>
     <exclusions>
         <exclusion>
@@ -166,7 +174,7 @@ In Apache Maven:
 <dependency>
     <groupId>org.apache.xmlgraphics</groupId>
     <artifactId>batik-codec</artifactId>
-    <version>1.18</version>
+    <version>1.19</version>
     <scope>compile</scope>
     <exclusions>
         <exclusion>
@@ -191,13 +199,13 @@ In Gradle:
 dependencies {
     // Other dependencies go here
 
-    implementation ('org.apache.xmlgraphics:batik-transcoder:1.18') {
+    implementation ('org.apache.xmlgraphics:batik-transcoder:1.19') {
         // Already available from java.xml
         exclude group: 'xml-apis', module: 'xml-apis'
         // Use EchoSVG dependencies instead
         exclude group: 'xml-apis', module: 'xml-apis-ext'
     }
-    implementation ('org.apache.xmlgraphics:batik-codec:1.18') {
+    implementation ('org.apache.xmlgraphics:batik-codec:1.19') {
         // Already available from java.xml
         exclude group: 'xml-apis', module: 'xml-apis'
         // Use EchoSVG dependencies instead
@@ -224,6 +232,6 @@ EchoSVG uses the [xml-dtd](https://github.com/css4j/xml-dtd/) resolver as descri
 
 ### Any example of a project that uses EchoSVG?
 
-Yes there are a few open source projects that use EchoSVG, and [Carte](https://github.com/css4j/carte) is a relatively simple one that you could look at (see [SVGtoRaster.java](https://github.com/css4j/carte/blob/master/carte/src/io/sf/carte/image/SVGtoRaster.java)).
+Yes there are several open source projects that use EchoSVG, and [Carte](https://github.com/css4j/carte) is a relatively simple one that you could look at (see [SVGtoRaster.java](https://github.com/css4j/carte/blob/master/carte/src/io/sf/carte/image/SVGtoRaster.java)).
 
 For a much simpler example, see [EchoSVGTest.java](https://github.com/css4j/css4j.github.io/blob/master/src/examples/java/io/sf/carte/example/EchoSVGTest.java).
