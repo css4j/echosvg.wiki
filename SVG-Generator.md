@@ -75,7 +75,7 @@ public class FontDecorationPainter {
 
 }
 ```
-Then we need a few `svggen` classes to produce the SVG.
+Then a few `svggen` classes are needed to produce the SVG.
 ```java
 import java.awt.Dimension;
 import java.awt.Font;
@@ -217,7 +217,26 @@ The default compression level for embedded rasterized PNG images (via `drawImage
 ctx.setCompressionLevel(8);
 ```
 
-See [`SVGGeneratorContext.setCompressionLevel()`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/SVGGeneratorContext.html#setCompressionLevel(java.lang.Integer)).
+See [`SVGGeneratorContext.setCompressionLevel()`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/SVGGeneratorContext.html#setCompressionLevel(java.lang.Integer)). This requires Java 11 or later.
+
+<br/>
+
+## Customizable SVG serialization
+
+The [`XmlSerializer`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/XmlSerializer.html) interface can be used to customize the SVG serialization, and a [`CompactXmlSerializer`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/CompactXmlSerializer.html) implementation is available that significantly decreases the size of the output files.
+
+```java
+// Produce smaller SVG files
+ctx.setXmlSerializer(new CompactXmlSerializer());
+```
+
+See [`SVGGeneratorContext.setXmlSerializer()`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/SVGGeneratorContext.html#setXmlSerializer(io.sf.carte.echosvg.svggen.XmlSerializer)).
+
+<br/>
+
+## Linear and radial gradients
+
+Java2D's `LinearGradientPaint` and `RadialGradientPaint` are supported, see [`LinearGradient`](https://github.com/css4j/echosvg/blob/master/echosvg-test/src/test/java/io/sf/carte/echosvg/svggen/test/LinearGradient.java) and [`RadialGradient`](https://github.com/css4j/echosvg/blob/master/echosvg-test/src/test/java/io/sf/carte/echosvg/svggen/test/RadialGradient.java) for usage examples.
 
 <br/>
 
