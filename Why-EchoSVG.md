@@ -72,9 +72,13 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - Support for color profiles (even in rasterized embedded images) and new text attributes (`STRIKETHROUGH` and `UNDERLINE`) in the [`SVGGraphics2D`](https://github.com/css4j/echosvg/wiki/SVG-Generator) Generator.
 
-- Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
+- `SVGGraphics2D` [supports Java's `LinearGradientPaint` and `RadialGradientPaint`](https://github.com/css4j/echosvg/wiki/SVG-Generator#linear-and-radial-gradients).
+
+- [Customizable SVG serialization](https://github.com/css4j/echosvg/wiki/SVG-Generator#customizable-svg-serialization) in `SVGGraphics2D`.
 
 - Configurable compression level for PNG images in [`PNGTranscoder`](https://github.com/css4j/echosvg/wiki/Transcoding#key_compression_level) and the [SVG Generator](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.svggen/io/sf/carte/echosvg/svggen/SVGGeneratorContext.html#setCompressionLevel(java.lang.Integer)).
+
+- Directly [transcode SVG images that are embedded in HTML documents](https://github.com/css4j/echosvg/wiki/Transcoding#transcode-svg-located-inside-an-html-file), even plain HTML ones.
 
 - New rendering hints allow [embedding textual information](https://github.com/css4j/echosvg/wiki/Transcoding#key_keyword_text) (like copyright, author, description, etc) in rendered PNG images.
 
