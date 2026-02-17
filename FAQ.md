@@ -84,7 +84,7 @@ Version 1.x uses the old (and deprecated) `CSSValue` API, while 2.x is a first t
 
 ### Can I run EchoSVG on Java 8?
 
-Yes, although version 8 support will be removed during 2026.
+Yes both 1.x and 2.x run on Java 8, although the forthcoming version 3.0 shall remove support for version 8, requiring 11 or later. There are no plans to remove support for Java 11.
 
 <br/>
 
