@@ -65,7 +65,7 @@ fill: var(--my-color, blue);
 ```
 See also other hints that are used in Media Queries, like [`KEY_RESOLUTION_DPI`](https://github.com/css4j/echosvg/wiki/Transcoding#key_resolution_dpi) or [`KEY_HEIGHT`](https://github.com/css4j/echosvg/wiki/Transcoding#key_width-key_height).
 
-- CSS nesting, like what is [shown in this test](https://github.com/css4j/echosvg/blob/v2.2/samples/tests/spec2/styling/nesting.svg?short_path=1e14158). See MDN's [Using CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting) for information on how to use nesting.
+- CSS nesting, like what is [shown in this test](https://github.com/css4j/echosvg/blob/v2.4/samples/tests/spec2/styling/nesting.svg?short_path=1e14158). See MDN's [Using CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting) for information on how to use nesting.
 
 - The `turn`, `Q`, `vw`, `vh`, `vmin`, `vmax`, `lh`, `rlh`, `rem` and `rex` [units](https://www.w3.org/TR/css-values-4/#lengths).
 
@@ -80,7 +80,7 @@ ellipse {
 
 - The `initial`, `unset` and `revert` CSS-wide keywords.
 
-For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.2/samples/tests/spec2/styling/css3.html).
+For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.4/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
@@ -111,6 +111,8 @@ If you wonder why EchoSVG was created and which are the reasons to use it instea
 - [Transcoding SVG with `CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper)
 
 - [Generating SVG with the `Graphics2D` API](https://github.com/css4j/echosvg/wiki/SVG-Generator)
+
+- [Mermaid diagrams](https://github.com/css4j/echosvg/wiki/Mermaid-diagrams)
 
 - [Security and Privacy considerations](https://github.com/css4j/echosvg/blob/master/SECURITY.md)
 
