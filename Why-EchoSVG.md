@@ -44,7 +44,7 @@ As you see, only this library renders the document as mandated by the SVG specif
 
 ### Mermaid diagrams
 
-According to EchoSVG users, the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) is the only tool in any computer language, apart from the major browsers, that is able to render [Mermaid diagrams](https://mermaid.js.org/), although not always flawlessly.
+According to EchoSVG users, the [`CSSTranscodingHelper`](https://github.com/css4j/echosvg/wiki/CSSTranscodingHelper) is the only tool in any computer language, apart from the major browsers, that is able to render [Mermaid diagrams](https://mermaid.js.org/), although [not always flawlessly](Mermaid-diagrams).
 
 One example:
 
