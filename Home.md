@@ -8,7 +8,7 @@ This project is a vast improvement over Batik.
 
 ## SVG support
 
-Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification and has some support of [SVG2](https://www.w3.org/TR/SVG2/) (like the namespaceless `href` attribute).
+Like Batik, EchoSVG is built on [SVG 1.1](https://www.w3.org/TR/SVG11/) although also supports part of the (deprecated) [SVG 1.2](https://www.w3.org/TR/SVG12/) specification, and has partial support of [SVG2](https://www.w3.org/TR/SVG2/) (like geometry properties or the namespaceless `href` attribute).
 
 <br/>
 
@@ -80,13 +80,15 @@ ellipse {
 
 - The `initial`, `unset` and `revert` CSS-wide keywords.
 
-For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v2.4/samples/tests/spec2/styling/css3.html).
+- Geometry properties (_e.g._ `style="width:200px; height: 150px"`).
+
+For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v3.0/samples/tests/spec2/styling/css3.html).
 
 <br/>
 
 ## Java Runtime
 
-EchoSVG is compatible with Java 8 and later, although `module-info` files are provided for modular JDKs.
+EchoSVG 3 is compatible with Java 11 and later. If you are stuck with Java 8 please use versions 2._x_.
 
 <br/>
 
