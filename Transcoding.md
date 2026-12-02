@@ -80,11 +80,23 @@ Since EchoSVG 2.0 those hints are ignored by the SVG transcoders: if the input d
 
 ### [`KEY_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_WIDTH), [`KEY_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_HEIGHT)
 
-Expressed in CSS pixels, let you scale the image.
+Expressed in CSS pixels, let you scale the image to a fixed size.
 
 ```java
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_WIDTH, 600f);
 transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_HEIGHT, 600f);
+```
+
+
+### [`KEY_DEFAULT_WIDTH`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_DEFAULT_WIDTH), [`KEY_DEFAULT_HEIGHT`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_DEFAULT_HEIGHT)
+
+Sometimes the topmost `<svg>` element omits the `width` and `height` geometry properties, in which case you may want to provide a default. While `KEY_WIDTH` and `KEY_HEIGHT` override the properties of the `svg` element, `KEY_DEFAULT_WIDTH` and `KEY_DEFAULT_HEIGHT` only have an effect when the document does not specify an absolute size.
+
+Also are expressed in CSS pixels. _Requires version 2.6 or higher._
+
+```java
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_WIDTH, 500f);
+transcoder.addTranscodingHint(SVGAbstractTranscoder.KEY_DEFAULT_HEIGHT, 400f);
 ```
 
 ### [`KEY_MEDIA`](https://carte.sourceforge.io/api/echosvg/io.sf.carte.echosvg.transcoder.api/io/sf/carte/echosvg/transcoder/SVGAbstractTranscoder.html#KEY_MEDIA)
