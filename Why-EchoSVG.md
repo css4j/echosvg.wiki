@@ -66,7 +66,7 @@ Apart from the bug fixes, the performance improvements and the aforementioned mo
 
 - Other modern CSS (like custom properties, `@supports` rules or CSS nesting).
 
-- Several steps towards SVG2, like the namespaceless `href` attribute.
+- Several steps towards SVG2, like geometry properties or the namespaceless `href` attribute.
 
 - PNG codecs support ICC color profiles (applied automatically).
 
