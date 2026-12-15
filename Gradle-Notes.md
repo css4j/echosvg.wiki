@@ -9,6 +9,7 @@ repositories {
         }
         content {
             includeGroupByRegex 'io\\.sf\\..*'
+            includeGroup 'io.github.carlosame'
 
             // Alternative to the regex:
             //includeGroup 'io.sf.carte'
