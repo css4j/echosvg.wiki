@@ -80,7 +80,13 @@ ellipse {
 
 - The `initial`, `unset` and `revert` CSS-wide keywords.
 
-- Geometry properties (_e.g._ `style="width:200px; height: 150px"`).
+- Geometry properties.
+```css
+rect.cls {
+  width: 200px;
+  height: 150px;
+}
+```
 
 For an example of the CSS that can be processed with EchoSVG, please look at this [sample test file featuring custom properties, `@supports` and level 4 `@media` rules](https://github.com/css4j/echosvg/blob/v3.0/samples/tests/spec2/styling/css3.html).
 
