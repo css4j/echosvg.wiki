@@ -116,21 +116,21 @@ alternatively:
    helper.transcode(input, output);
 ```
 
-And instead of the default XML parser (perfectly valid for XHTML) you can use an HTML one. You could use the [validator.nu HTML parser](https://github.com/validator/htmlparser) (one of the parsers used by the Firefox browser). For that, you have to add the dependency first:
+And instead of the default XML parser (perfectly valid for XHTML) you can use an HTML one. You could use the [validator.nu HTML parser](https://github.com/validator/htmlparser) (one of the parsers used by the Firefox browser). There are recent `htmlparser` artifacts in the css4j Maven repository:
 
 ### Gradle
 
 ```groovy
-implementation group: 'nu.validator', name: 'htmlparser', version: '1.4.16'
+implementation group: 'io.github.carlosame', name: 'htmlparser', version: '1.5.1'
 ```
 
 ### Maven
 
 ```xml
 <dependency>
-    <groupId>nu.validator</groupId>
+    <groupId>io.github.carlosame</groupId>
     <artifactId>htmlparser</artifactId>
-    <version>1.4.16</version>
+    <version>1.5.1</version>
 </dependency>
 ```
 and then
