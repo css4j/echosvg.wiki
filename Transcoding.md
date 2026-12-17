@@ -25,6 +25,7 @@ repositories {
         }
         content {
             includeGroupByRegex 'io\\.sf\\..*'
+            includeGroup 'io.github.carlosame'
         }
     }
 }
