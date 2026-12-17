@@ -279,11 +279,19 @@ try (FileOutputStream ostream = new FileOutputStream(destinationFile)) {
 
 ### Transcode SVG located inside an HTML file
 
-Now we have an HTML document which contains a single SVG file that we want to transcode (set `KEY_SVG_SELECTOR` if the document contains multiple embedded SVG images). To parse the HTML we employ the [validator.nu parser](https://github.com/validator/htmlparser), which is one of the parsers used by Mozilla Firefox.
+Now we have an HTML document which contains a single SVG file that we want to transcode (set `KEY_SVG_SELECTOR` if the document contains multiple embedded SVG images). To parse the HTML you can use the [validator.nu parser](https://github.com/validator/htmlparser), which is one of the parsers used by Mozilla Firefox.
 
-First we make sure to put the parser in the class/module path. In Gradle:
+First make sure to put a recent version of the parser in the class/module path. In Gradle:
 ```groovy
-implementation group: 'nu.validator', name: 'htmlparser', version: '1.4.16'
+implementation group: 'io.github.carlosame', name: 'htmlparser', version: '1.5.1'
+```
+or in Maven:
+```xml
+<dependency>
+    <groupId>io.github.carlosame</groupId>
+    <artifactId>htmlparser</artifactId>
+    <version>1.5.1</version>
+</dependency>
 ```
 Then the Java code would be like the following
 ```java
